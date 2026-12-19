@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIT-Alpha — Point-in-Time EDGAR LLM Leakage Audit</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <p class="kicker">Empirical Benchmark &amp; Leakage Audit</p>
+      <h1>PIT-Alpha</h1>
+      <p class="subtitle">Point-in-time SEC EDGAR 10-K/10-Q extraction fidelity, 4-tier identity blinding (L0 &rarr; L4), per-cutoff temporal DiD (&Delta;IC), exploratory Gemini 4 Masking-Gap, and vectorized backtest benchmarks.</p>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span class="kpi-label">Active Audit Corpus</span><strong class="kpi-val" id="kpi-corpus">1,502 filings</strong><span class="kpi-sub">455 firms (755 PRE / 747 POST)</span></div>
+      <div class="kpi"><span class="kpi-label">L4 Pilot Re-ID Drop</span><strong class="kpi-val" id="kpi-reid">100.0% &rarr; 16.0%</strong><span class="kpi-sub">Batch L4: 14.2% (3.1) / 63.5% (4-H)</span></div>
+      <div class="kpi"><span class="kpi-label">Backtest Max Parity Err</span><strong class="kpi-val" id="kpi-parity">8.67e-18</strong><span class="kpi-sub">NumPy / pandas / Polars (&le; 1e-9)</span></div>
+      <div class="kpi"><span class="kpi-label">Total Gemini Spend</span><strong class="kpi-val" id="kpi-spend">$12.49</strong><span class="kpi-sub">10,938 calls ($35 cap) &middot; GCP ~$1.20</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>1. Four-Tier Masking Ladder (L0 &rarr; L1+L2 &rarr; L3 &rarr; L4)</h2>
+      <p class="note">Regex entity/date redaction (L1+L2) and log-uniform currency scaling (L3) failed to blind identity (&gt;82% top-1 re-ID) and broke bare table-number extraction. Abstractive scale-invariant L4 dossiers cut <code>gemini-3.1-flash-lite</code> top-1 re-ID to <strong>16.0%</strong> on the pilot (<strong>14.2%</strong> on 1,000 Batch filings), while stronger <code>gemini-4-hydrogen</code> still re-identified <strong>63.5%</strong> (n=200) from pure ratios.</p>
+      <table>
+        <thead>
+          <tr><th>Tier</th><th>Model / Scope</th><th>Top-1 Re-ID</th><th>Overall F1</th><th>10-K F1</th><th>10-Q F1</th><th>Parse Rate</th></tr>
+        </thead>
+        <tbody id="tbl-ladder">
+          <tr><td>L0 (Raw)</td><td>3.1-flash-lite (96 pilot)</td><td>100.0%</td><td>0.5177</td><td>0.5785</td><td>0.5011</td><td>100.0%</td></tr>
+          <tr><td>L1+L2 (Regex Entity+Date)</td><td>3.1-flash-lite (96 pilot)</td><td>83.3%</td><td>0.4806</td><td>0.5528</td><td>0.4605</td><td>100.0%</td></tr>
+          <tr><td>L3 (+ Log-Uniform $ Scale)</td><td>3.1-flash-lite (96 pilot)</td><td>82.3%</td><td>0.1694</td><td>0.1653</td><td>0.1705</td><td>95.8%</td></tr>
+          <tr><td>L4 Pass 0 (Abstractive)</td><td>3.1-flash-lite (81 pilot)</td><td>39.5%</td><td>0.4334</td><td>0.4848</td><td>0.4186</td><td>100.0%</td></tr>
+          <tr><td>L4 Pass 1 (Tightened)</td><td>3.1-flash-lite (76 pilot)</td><td>31.6%</td><td>0.3964</td><td>0.3696</td><td>0.4034</td><td>100.0%</td></tr>
+          <tr><td><strong>L4 Pass 2 (Winning)</strong></td><td>3.1-flash-lite (75 pilot)</td><td><strong>16.0%</strong></td><td>0.3810</td><td>0.2857</td><td>0.4034</td><td>100.0%</td></tr>
+          <tr><td>L4 Batch Probe</td><td>3.1-flash-lite (n=1,000)</td><td><strong>14.2%</strong></td><td>0.4368</td><td>0.5107</td><td>0.4324</td><td>&mdash;</td></tr>
+          <tr><td>L4 Batch Probe</td><td>gemini-4-hydrogen (n=200)</td><td><strong>63.5%</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>2. Temporal DiD (&Delta;IC, L0 vs. L4) &amp; Exploratory Gemini 4 Masking-Gap</h2>
+      <p class="note">Temporal DiD aligns PRE/POST windows strictly to each model's documented cutoff (<code>3.1-flash-lite</code>: 2025-01-31; <code>3.5-flash-lite</code>: 2026-03-31) with 2,000 firm-clustered bootstrap resamples. Gemini 4 is excluded from temporal DiD and reported separately as an exploratory <code>identity_memorization_gap</code> diagnostic.</p>
+      <table>
+        <thead>
+          <tr><th>Metric Type</th><th>Model</th><th>Firms / N</th><th>IC Visible (Pre / Post)</th><th>IC Blinded L4 (Pre / Post)</th><th>Estimate</th><th>95% CI</th><th>p-value</th></tr>
+        </thead>
+        <tbody id="tbl-did">
+          <tr><td><code>temporal_did</code></td><td>gemini-3.1-flash-lite</td><td>455 / 1,502</td><td>+0.0401 / +0.0803</td><td>+0.0588 / &minus;0.0002</td><td>&minus;0.0992</td><td>[&minus;0.3085, +0.1240]</td><td>0.534</td></tr>
+          <tr><td><code>temporal_did</code></td><td>gemini-3.5-flash-lite</td><td>455 / 1,502</td><td>+0.0330 / +0.0875</td><td>+0.1046 / +0.0142</td><td>&minus;0.1450</td><td>[&minus;0.3688, +0.0354]</td><td>0.136</td></tr>
+          <tr><td><code>identity_memorization_gap</code></td><td>gemini-4-hydrogen (exploratory)</td><td>36 / 102</td><td>L0: +0.1739</td><td>L4: +0.1615</td><td>+0.0124</td><td>[&minus;0.2783, +0.2045]</td><td>0.990</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>3. Gold-Set Extraction Fidelity (n=42, Unified 8k L0 vs. L4)</h2>
+      <table>
+        <thead>
+          <tr><th>Model</th><th>L0 Overall F1</th><th>L0 10-K</th><th>L0 10-Q</th><th>L4 Overall F1</th><th>L4 10-K</th><th>L4 10-Q</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>gemini-3.1-flash-lite</td><td>0.4464</td><td>0.4167</td><td>0.4808</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
+          <tr><td>gemini-3.5-flash-lite</td><td>0.4977</td><td>0.4444</td><td>0.5600</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
+          <tr><td><strong>gemini-4-hydrogen</strong></td><td><strong>0.6549</strong></td><td>0.4628</td><td><strong>0.7069</strong></td><td><strong>0.5122</strong></td><td>0.5652</td><td>0.4968</td></tr>
+          <tr><td>gemini-4-neon</td><td>0.5514</td><td>0.4522</td><td>0.6667</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>4. Survivorship Hygiene &amp; Vectorized Backtest Parity</h2>
+      <p class="note">Cleaned CY2022 universe: <strong>586 public-equity issuers</strong> (14 private debt-only/subsidiary filers excluded from 600; 54 true 2023&ndash;2026 delistings/acquisitions; missing-price rates 10.07% PRE / 9.56% POST). Across the 1,502 active audit filings, 1,500 had 21d returns (0.13% missing; mean return +1.22% survivors vs. +1.18% with &minus;30% delisting imputation).</p>
+      <table>
+        <thead>
+          <tr><th>Backend (12 Configs, 995 Days, 21d / 10bps L4)</th><th>Throughput (configs/s)</th><th>Elapsed (s)</th><th>Max Parity Err vs. NumPy</th><th>Portfolio Metrics</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>NumPy (reference oracle)</td><td><strong>135.94</strong></td><td>0.088</td><td>0.0</td><td rowspan="3">Gross Sharpe: 0.1253<br />Net Sharpe (10 bps): 0.0395<br />DSR (12 trials): 0.0197<br />Turnover: 3.86x/yr &middot; Break-even: 14.61 bps</td></tr>
+          <tr><td>Polars</td><td>43.90</td><td>0.273</td><td>&le; 8.67e-18</td></tr>
+          <tr><td>pandas</td><td>40.39</td><td>0.297</td><td>&le; 8.67e-18</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <p>Data source: <a href="data/summary.json">data/summary.json</a> &middot; Apache-2.0 &middot; No raw third-party equity price bars redistributed.</p>
+    </footer>
+  </main>
+  <script>
+    fetch('data/summary.json').then(r => r.ok ? r.json() : null).then(d => {
+      if (!d) return;
+      document.getElementById('kpi-corpus').textContent = d.corpus.active_audit_filings.toLocaleString() + ' filings';
+      document.getElementById('kpi-reid').textContent = '100.0% \u2192 ' + (d.masking_ladder_4tier.best_l4_top1_reid * 100).toFixed(1) + '%';
+      document.getElementById('kpi-parity').textContent = d.backtest_21d_10bps_l4.max_parity_err.toExponential(2);
+      document.getElementById('kpi-spend').textContent = '$' + d.spend_summary.gemini_total_usd.toFixed(2);
+    }).catch(() => {});
+  </script>
+</body>
+</html>

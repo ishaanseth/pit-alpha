@@ -1,0 +1,489 @@
+{
+  "backtest_21d_10bps_l4": {
+    "benchmarks": [
+      {
+        "backend": "numpy",
+        "configs_per_sec": 135.94487208902274,
+        "elapsed_sec": 0.08827107499973863,
+        "n_configs": 12
+      },
+      {
+        "backend": "pandas",
+        "configs_per_sec": 40.39337233760537,
+        "elapsed_sec": 0.2970784389999608,
+        "n_configs": 12
+      },
+      {
+        "backend": "polars",
+        "configs_per_sec": 43.89897063094598,
+        "elapsed_sec": 0.2733549290001065,
+        "n_configs": 12
+      }
+    ],
+    "max_parity_err": 8.673617379884035e-18,
+    "metrics": {
+      "annualized_turnover": 3.85929648241206,
+      "break_even_bps": 14.60528617305872,
+      "deflated_sharpe_ratio": 0.019708727918964497,
+      "gross_sharpe": 0.12534831154128215,
+      "n_days": 995,
+      "n_trials": 12,
+      "net_sharpe": 0.03953404216967502
+    }
+  },
+  "backtest_benchmarks": [
+    {
+      "backend": "numpy",
+      "configs_per_sec": 135.94487208902274,
+      "elapsed_sec": 0.08827107499973863,
+      "n_configs": 12
+    },
+    {
+      "backend": "pandas",
+      "configs_per_sec": 40.39337233760537,
+      "elapsed_sec": 0.2970784389999608,
+      "n_configs": 12
+    },
+    {
+      "backend": "polars",
+      "configs_per_sec": 43.89897063094598,
+      "elapsed_sec": 0.2733549290001065,
+      "n_configs": 12
+    }
+  ],
+  "batch_l4_reid": {
+    "gemini-3.1-flash-lite": {
+      "n": 1000,
+      "top1_accuracy": 0.142
+    },
+    "gemini-4-hydrogen": {
+      "n": 200,
+      "top1_accuracy": 0.635
+    }
+  },
+  "bigquery_tables_loaded": [
+    "audit_filings",
+    "l4_dossiers",
+    "llm_ledger"
+  ],
+  "completed_utc": "2026-12-18T20:22:40.693540+00:00",
+  "corpus": {
+    "active_audit_filings": 1502,
+    "form_counts_audit": {
+      "10-K": 91,
+      "10-Q": 1411
+    },
+    "gold_filings": 42,
+    "hydrogen_paired_filings": 102,
+    "window_counts_audit": {
+      "POST": 747,
+      "PRE": 755
+    }
+  },
+  "extraction_fidelity_f1": {
+    "audit_31": {
+      "L0": {
+        "10-K": 0.5812,
+        "10-Q": 0.5748,
+        "overall": 0.5752
+      },
+      "L4": {
+        "10-K": 0.5107,
+        "10-Q": 0.4324,
+        "overall": 0.4368
+      }
+    },
+    "audit_35": {
+      "L0": {
+        "10-K": 0.5868,
+        "10-Q": 0.5537,
+        "overall": 0.5556
+      },
+      "L4": {
+        "10-K": 0.5107,
+        "10-Q": 0.433,
+        "overall": 0.4374
+      }
+    },
+    "gold_31": {
+      "L0": {
+        "10-K": 0.4167,
+        "10-Q": 0.4808,
+        "overall": 0.4464
+      },
+      "L4": {
+        "10-K": 0.5692,
+        "10-Q": 0.42,
+        "overall": 0.5043
+      }
+    },
+    "gold_35": {
+      "L0": {
+        "10-K": 0.4444,
+        "10-Q": 0.56,
+        "overall": 0.4977
+      },
+      "L4": {
+        "10-K": 0.5692,
+        "10-Q": 0.42,
+        "overall": 0.5043
+      }
+    },
+    "gold_hydrogen": {
+      "L0": {
+        "10-K": 0.4628,
+        "10-Q": 0.7069,
+        "overall": 0.6549
+      },
+      "L4": {
+        "10-K": 0.5652,
+        "10-Q": 0.4968,
+        "overall": 0.5122
+      }
+    },
+    "gold_neon": {
+      "L0": {
+        "10-K": 0.4522,
+        "10-Q": 0.6667,
+        "overall": 0.5514
+      },
+      "L4": {
+        "10-K": 0.5692,
+        "10-Q": 0.42,
+        "overall": 0.5043
+      }
+    }
+  },
+  "identity_memorization_gap": [
+    {
+      "bootstrap": {
+        "ci_high": 0.20452978501508828,
+        "ci_low": -0.2783308454116693,
+        "estimate": 0.012439506501053826,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.99
+      },
+      "ic_masked_l4": 0.16149322631842697,
+      "ic_raw_l0": 0.1739327328194808,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": 0.012439506501053826,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-4-hydrogen",
+      "n_paired_filings": 102
+    }
+  ],
+  "masking_ladder_4tier": {
+    "baseline_l0_l12_l3": {
+      "l3_gate_passed": false,
+      "n_filings": 96,
+      "p95_output_tokens_extraction": 1425,
+      "p95_output_tokens_reid": 687,
+      "parse_rates": {
+        "L0": 1.0,
+        "L1+L2": 1.0,
+        "L3": 0.9583
+      },
+      "reid_top1": {
+        "L0": 1.0,
+        "L1+L2": 0.8333,
+        "L3": 0.8229
+      },
+      "xbrl_f1": {
+        "L0": {
+          "10-K": 0.5785,
+          "10-Q": 0.5011,
+          "overall": 0.5177
+        },
+        "L1+L2": {
+          "10-K": 0.5528,
+          "10-Q": 0.4605,
+          "overall": 0.4806
+        },
+        "L3": {
+          "10-K": 0.1653,
+          "10-Q": 0.1705,
+          "overall": 0.1694
+        }
+      }
+    },
+    "best_l4_top1_reid": 0.16,
+    "passed_hard_stop_30pct": true,
+    "passes": [
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 1.8361,
+        "n_scored": 81,
+        "pass_idx": 0,
+        "ratio_f1": {
+          "10-K": 0.4848,
+          "10-Q": 0.4186,
+          "overall": 0.4334
+        },
+        "sample_leaks": [
+          [
+            "WMT",
+            "Walmart Inc."
+          ],
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "AAPL",
+            "Apple Inc."
+          ],
+          [
+            "UNH",
+            "UNITEDHEALTH GROUP INC"
+          ],
+          [
+            "OLN",
+            "OLIN Corp"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "KMI",
+            "KINDER MORGAN, INC."
+          ],
+          [
+            "THC",
+            "TENET HEALTHCARE CORP"
+          ]
+        ],
+        "top1_reid_accuracy": 0.3951
+      },
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 2.2047,
+        "n_scored": 76,
+        "pass_idx": 1,
+        "ratio_f1": {
+          "10-K": 0.3696,
+          "10-Q": 0.4034,
+          "overall": 0.3964
+        },
+        "sample_leaks": [
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "UNH",
+            "UNITEDHEALTH GROUP INC"
+          ],
+          [
+            "OLN",
+            "OLIN Corp"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "BRK-B",
+            "BERKSHIRE HATHAWAY INC"
+          ],
+          [
+            "THC",
+            "TENET HEALTHCARE CORP"
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ]
+        ],
+        "top1_reid_accuracy": 0.3158
+      },
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 2.5862,
+        "n_scored": 75,
+        "pass_idx": 2,
+        "ratio_f1": {
+          "10-K": 0.2857,
+          "10-Q": 0.4034,
+          "overall": 0.381
+        },
+        "sample_leaks": [
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "KMI",
+            "KINDER MORGAN, INC."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "COST",
+            "COSTCO WHOLESALE CORP /NEW"
+          ],
+          [
+            "MSFT",
+            "MICROSOFT CORP"
+          ]
+        ],
+        "top1_reid_accuracy": 0.16
+      }
+    ],
+    "winning_pass_idx": 2
+  },
+  "schema_version": "1.1",
+  "spend_summary": {
+    "gcp_bq_load_usd": 0.0,
+    "gcp_cap_usd": 25.0,
+    "gcp_spot_est_usd": 1.2,
+    "gemini_batch_usd": 9.904,
+    "gemini_cap_usd": 35.0,
+    "gemini_live_usd": 2.5862,
+    "gemini_total_calls": 10938,
+    "gemini_total_usd": 12.4902,
+    "idle_status": ".00/hr (0 VMs, 0 disks)"
+  },
+  "survivorship_586_clean": {
+    "by_tercile": {
+      "Large": {
+        "post_available": 184,
+        "post_missing": 12,
+        "post_missing_share": 0.0612,
+        "pre_available": 184,
+        "pre_missing": 12,
+        "pre_missing_share": 0.0612,
+        "total": 196,
+        "true_delistings": 12
+      },
+      "Mid": {
+        "post_available": 175,
+        "post_missing": 20,
+        "post_missing_share": 0.1026,
+        "pre_available": 173,
+        "pre_missing": 22,
+        "pre_missing_share": 0.1128,
+        "total": 195,
+        "true_delistings": 20
+      },
+      "Small": {
+        "post_available": 171,
+        "post_missing": 24,
+        "post_missing_share": 0.1231,
+        "pre_available": 170,
+        "pre_missing": 25,
+        "pre_missing_share": 0.1282,
+        "total": 195,
+        "true_delistings": 22
+      }
+    },
+    "cleaned_public_equity_universe": 586,
+    "delisted_examples": [
+      "Exxon Mobil Corporation",
+      "WALGREENS BOOTS ALLIANCE, INC.",
+      "BUNGE LIMITED",
+      "PUBLIX SUPER MARKETS, INC.",
+      "CCO Holdings, LLC",
+      "Warner Bros. Discovery, Inc.",
+      "Paramount Global",
+      "PIONEER NATURAL RESOURCES CO",
+      "RITE AID CORP",
+      "WESTROCK COMPANY"
+    ],
+    "excluded_examples": [
+      "PBF HOLDING COMPANY LLC",
+      "Metropolitan Life Insurance Co",
+      "BERKSHIRE HATHAWAY ENERGY COMPANY",
+      "BURLINGTON NORTHERN SANTA FE, LLC",
+      "Novelis Inc.",
+      "THE LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+      "Sabine Pass Liquefaction, LLC",
+      "DISH DBS Corporation",
+      "Cheniere Corpus Christi Holdings, LLC",
+      "EVEREST REINSURANCE HOLDINGS, INC."
+    ],
+    "excluded_non_equity_debt_or_subsidiaries": 14,
+    "overall": {
+      "post_available": 530,
+      "post_missing": 56,
+      "post_missing_share": 0.0956,
+      "pre_available": 527,
+      "pre_missing": 59,
+      "pre_missing_share": 0.1007,
+      "total": 586,
+      "true_delistings": 54
+    },
+    "raw_frozen_universe": 600,
+    "true_2023_2026_public_delistings_or_acquisitions": 54
+  },
+  "survivorship_audit_21d": {
+    "all_filings_delist_0pct_mean": 0.012176994596571846,
+    "all_filings_delist_neg30pct_mean": 0.01177752721974095,
+    "available_filings": 1500,
+    "missing_filings": 2,
+    "missing_share": 0.0013315579227696406,
+    "survivors_mean_return": 0.012193230589367275,
+    "total_filings": 1502
+  },
+  "temporal_did": [
+    {
+      "bootstrap": {
+        "ci_high": 0.12404730381020741,
+        "ci_low": -0.30854712778153387,
+        "estimate": -0.0991843805847216,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.534
+      },
+      "delta_ic": -0.0991843805847216,
+      "ic_masked_post": -0.00019082790480369252,
+      "ic_masked_pre": 0.05876273582518448,
+      "ic_visible_post": 0.08033523395046298,
+      "ic_visible_pre": 0.040104417095729566,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.03537127010958395,
+        "ci_low": -0.36878874840933457,
+        "estimate": -0.14495244299243848,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.136
+      },
+      "delta_ic": -0.14495244299243848,
+      "ic_masked_post": 0.014152211745137986,
+      "ic_masked_pre": 0.10459864642047607,
+      "ic_visible_post": 0.08753093615675656,
+      "ic_visible_pre": 0.033024927839656174,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "truncation_robustness": {
+    "high_retention_mean_abs_tone_diff": 0.2415,
+    "high_retention_n": 1101,
+    "low_retention_mean_abs_tone_diff": 0.2251,
+    "low_retention_n": 390
+  }
+}

@@ -1,0 +1,32 @@
+freeze_date: "2022-12-31"
+target_firms: 600
+excluded_sic_prefixes:
+  - "67"  # Holding & other investment offices / blank-check / trusts
+
+windows:
+  pre_start: "2023-01-01"
+  pre_end: "2024-12-31"
+  excluded_gap_start: "2025-02-01"
+  excluded_gap_end: "2026-03-31"
+  post_start: "2026-04-01"
+  post_end: "2026-09-30"
+
+samples:
+  audit_filings_total: 1800
+  audit_filings_pre: 900
+  audit_filings_post: 900
+  gold_filings: 60
+  gemini4_masking_gap_filings: 120
+  pilot_ladder_filings: 100
+  pilot_target_10k_share: 0.25
+  pilot_target_10q_share: 0.75
+  unified_prompt_token_cap: 8000
+
+masking:
+  l3_scale_min: 0.2
+  l3_scale_max: 5.0
+  l3_scale_distribution: "log_uniform"
+  reid_top1_max_gate: 0.10
+  scale_per_share_currency: true
+  scale_share_counts: false
+  preserve_ratios_verbatim: true

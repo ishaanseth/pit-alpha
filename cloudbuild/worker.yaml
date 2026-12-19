@@ -1,0 +1,15 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "docker/worker.Dockerfile"
+      - "-t"
+      - "us-central1-docker.pkg.dev/${PROJECT_ID}/mutantbench/pit-alpha-worker:${_TAG}"
+      - "."
+
+images:
+  - "us-central1-docker.pkg.dev/${PROJECT_ID}/mutantbench/pit-alpha-worker:${_TAG}"
+
+substitutions:
+  _TAG: "latest"

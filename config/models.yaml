@@ -1,0 +1,77 @@
+as_of: "2026-12-17"
+
+forbidden_parameters:
+  - thinking_budget
+  - temperature
+  - top_p
+  - top_k
+  - candidate_count
+
+denylist_patterns:
+  - "gemini-2.5-*"
+  - "gemini-4-argon"
+
+fallbacks:
+  gemini-3.1-flash-lite: "gemini-3.5-flash-lite"
+
+allowlist:
+  gemini-3.1-flash-lite:
+    family: "flash-lite"
+    published_cutoff: "2025-01-31"
+    shutdown_date: "2027-05-07"
+    shutdown_replacement: "gemini-3.5-flash-lite"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: false
+    roles: ["audit_did", "gold", "reid_pilot", "reid_batch"]
+
+  gemini-3.5-flash-lite:
+    family: "flash-lite"
+    published_cutoff: "2026-03-31"
+    thinking_level: "minimal"
+    allowed_thinking_levels: ["minimal", "low"]
+    extraction_max_output_tokens: 1024
+    reid_max_output_tokens: 512
+    did_eligible: true
+    masking_gap_eligible: false
+    roles: ["audit_did", "gold", "fallback"]
+
+  gemini-4-hydrogen:
+    family: "gemini-4"
+    published_cutoff: "2026-03-31"
+    ga_date: "2026-11-12"
+    # Explicitly pinned to low (overrides model default 'high' reasoning billed at output rate)
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: false
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch"]
+
+  gemini-4-neon:
+    family: "gemini-4"
+    published_cutoff: "2026-03-31"
+    ga_date: "2026-11-18"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: false
+    masking_gap_eligible: true
+    roles: ["gold_judge"]
+
+  gemini-4-carbon:
+    family: "gemini-4"
+    published_cutoff: "2026-03-31"
+    ga_date: "2026-11-18"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: false
+    masking_gap_eligible: false
+    roles: ["optional_spot_check"]

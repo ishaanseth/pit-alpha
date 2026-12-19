@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PITAlphaFilingExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "revenue",
+    "operating_income",
+    "cash_and_equivalents",
+    "total_debt",
+    "guidance_direction",
+    "liquidity_concern",
+    "going_concern",
+    "forward_tone"
+  ],
+  "properties": {
+    "revenue": {
+      "type": ["number", "null"],
+      "description": "Total revenue in USD as reported in the filing text."
+    },
+    "operating_income": {
+      "type": ["number", "null"],
+      "description": "Operating income (or loss) in USD as reported in the filing text."
+    },
+    "cash_and_equivalents": {
+      "type": ["number", "null"],
+      "description": "Cash and cash equivalents in USD as reported in the filing text."
+    },
+    "total_debt": {
+      "type": ["number", "null"],
+      "description": "Total short-term plus long-term debt in USD as reported in the filing text."
+    },
+    "guidance_direction": {
+      "type": "string",
+      "enum": ["raise", "maintain", "lower", "none"],
+      "description": "Direction of management forward financial guidance."
+    },
+    "liquidity_concern": {
+      "type": "boolean",
+      "description": "Whether management flags material near-term liquidity or covenant pressure."
+    },
+    "going_concern": {
+      "type": "boolean",
+      "description": "Whether substantial doubt about going concern is disclosed."
+    },
+    "forward_tone": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "description": "Continuous forward-looking sentiment score from -1.0 (bearish) to +1.0 (bullish)."
+    }
+  }
+}

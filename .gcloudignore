@@ -1,0 +1,12 @@
+.git/
+.venv/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+data/
+*.sqlite
+*.sqlite3
+CONTEXT_HANDOFF.md
+.env
+.env.*

@@ -1,0 +1,44 @@
+gemini:
+  total_cap_usd: 35.00
+  dev_live_cap_usd: 4.00
+  pilot_output_safety_factor: 1.2
+  max_batch_chunk_input_tokens: 1500000
+  ladder_pilot_max_calls_31_flash_lite: 1600
+  smoke_max_calls_per_model: 20
+  gemini4_masking_gap_max_filings: 120
+  reid_top1_max_gate: 0.10
+  reid_top1_hard_stop: 0.30
+
+gcp:
+  project_id: "mutantbench-ishaanseth"
+  region: "us-central1"
+  zone: "us-central1-a"
+  bucket: "mutantbench-ishaanseth-mb-artifacts"
+  gcs_prefix: "pit-alpha"
+  bq_dataset: "pit_alpha"
+  subnet: "mb-workers-subnet"
+  instance_template: "pit-alpha-worker-template"
+  killswitch_function: "mb-budget-killswitch"
+  budget_alerts_topic: "budget-alerts"
+  cumulative_cap_usd: 25.00
+  single_launch_cap_usd: 10.00
+  bq_max_bytes_billed: 10737418240
+  worker_machine_type: "c2d-highcpu-8"
+  worker_vcpus: 8
+  worker_disk_gb: 30
+  worker_disk_type: "pd-balanced"
+  max_run_duration_hours: 6
+  vm_labels:
+    app: "mutantbench"
+    workload: "pit-alpha"
+    owner: "ishaanseth"
+  teardown_label_filter: "labels.workload=pit-alpha"
+  lock_sentinels:
+    - "control/LOCKED"
+    - "pit-alpha/control/LOCKED"
+
+deadlines:
+  gemini4_live_cutoff_utc: "2027-01-12T00:00:00Z"
+  gcp_compute_freeze_utc: "2027-03-04T00:00:00Z"
+  gcp_decommission_utc: "2027-03-11T00:00:00Z"
+  gcp_credit_expiry_utc: "2027-03-18T00:00:00Z"

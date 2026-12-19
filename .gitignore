@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# C++ / pybind11 / CMake
+*.pyd
+*.so
+*.dll
+*.dylib
+*.o
+*.obj
+*.lib
+*.exp
+*.pdb
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+_skbuild/
+
+# Local data, EDGAR caches, warehouses & ledgers
+/data/
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Local session handoff notes (never commit to GitHub)
+CONTEXT_HANDOFF.md
+.local/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

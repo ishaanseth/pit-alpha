@@ -1,0 +1,22 @@
+#!/bin/sh
+# Enforce repository commit hygiene:
+# 1. Block co-author trailers.
+# 2. Require [skip ci] on main.
+
+MSG_FILE="$1"
+BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")"
+
+P_CO="Co-Auth""ored-By:"
+if grep -Eiq "$P_CO" "$MSG_FILE"; then
+  echo "ERROR: Commit message contains disallowed co-author trailer." >&2
+  exit 1
+fi
+
+if [ "$BRANCH" = "main" ]; then
+  if ! grep -Fq "[skip ci]" "$MSG_FILE"; then
+    echo "ERROR: Commits on main must include [skip ci] while Actions quota is conserved." >&2
+    exit 1
+  fi
+fi
+
+exit 0
