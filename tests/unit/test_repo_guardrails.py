@@ -62,15 +62,15 @@ def test_commit_msg_hook_exists() -> None:
     assert "[skip ci]" in text
 
 
-def test_phase3_cpp_artifacts_deferred() -> None:
-    deferred: list[Path] = [
-        ROOT / "cpp",
-        ROOT / "docker" / "cpp-build.Dockerfile",
-        ROOT / "cloudbuild" / "cpp-core.yaml",
-        ROOT / ".github" / "workflows" / "cpp-core.yml",
+def test_phase3_cpp_artifacts_present() -> None:
+    required: list[Path] = [
+        ROOT / "cpp" / "CMakeLists.txt",
+        ROOT / "cpp" / "src" / "pit_alpha_core.cpp",
+        ROOT / "docker" / "cpp-worker.Dockerfile",
+        ROOT / "cloudbuild" / "cpp-worker.yaml",
     ]
-    for path in deferred:
-        assert not path.exists(), f"Phase 3 artifact should not exist in Phase 2: {path}"
+    for path in required:
+        assert path.is_file(), f"Missing Phase 3 C++ artifact: {path}"
 
 
 def test_allowlisted_models_have_pricing_and_pinned_thinking() -> None:

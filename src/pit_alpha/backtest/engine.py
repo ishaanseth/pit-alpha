@@ -61,6 +61,11 @@ def _ensure_builtin_backends() -> None:
         from pit_alpha.backtest.polars_impl import PolarsBacktestBackend
 
         register_backend(PolarsBacktestBackend())
+    if "cpp" not in _REGISTRY:
+        from pit_alpha.backtest.cpp_impl import CppBacktestBackend, is_cpp_core_available
+
+        if is_cpp_core_available():
+            register_backend(CppBacktestBackend())
 
 
 def available_backends() -> list[str]:

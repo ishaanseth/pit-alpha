@@ -2,21 +2,27 @@
   "backtest_21d_10bps_l4": {
     "benchmarks": [
       {
-        "backend": "numpy",
-        "configs_per_sec": 141.29803011571752,
-        "elapsed_sec": 0.08492687399939314,
+        "backend": "cpp",
+        "configs_per_sec": 196.5770078387883,
+        "elapsed_sec": 0.061044778999999494,
         "n_configs": 12
       },
       {
-        "backend": "pandas",
-        "configs_per_sec": 41.27181022994725,
-        "elapsed_sec": 0.29075535900028626,
+        "backend": "numpy",
+        "configs_per_sec": 30.03655275760372,
+        "elapsed_sec": 0.3995132230000067,
         "n_configs": 12
       },
       {
         "backend": "polars",
-        "configs_per_sec": 43.78556270243672,
-        "elapsed_sec": 0.2740629390000322,
+        "configs_per_sec": 17.978755655082782,
+        "elapsed_sec": 0.6674544239999989,
+        "n_configs": 12
+      },
+      {
+        "backend": "pandas",
+        "configs_per_sec": 16.56761853986101,
+        "elapsed_sec": 0.724304459999999,
         "n_configs": 12
       }
     ],
@@ -33,7 +39,9 @@
   },
   "bigquery_tables_loaded": [
     "l4_dossiers",
-    "llm_ledger"
+    "llm_ledger",
+    "pbo_panel_summary",
+    "pbo_sweep_surface"
   ],
   "completed_utc": "2026-12-26T17:19:14.994859+00:00",
   "corpus": {
@@ -1133,7 +1141,1055 @@
       "thinking_level": "low"
     }
   ],
-  "schema_version": "2.0",
+  "pbo_cpcv_v3": {
+    "bigquery_tables_loaded": [
+      "pbo_panel_summary",
+      "pbo_sweep_surface"
+    ],
+    "bonferroni_bar": 3.90625e-07,
+    "cbb_block_days": 126,
+    "cbb_draws": 20000,
+    "completed_utc": "2026-12-26T18:35:38.309383+00:00",
+    "cpcv_blocks": 16,
+    "cpcv_splits_per_panel": 12870,
+    "cpp_benchmark": {
+      "benchmarks": [
+        {
+          "backend": "cpp",
+          "configs_per_sec": 196.5770078387883,
+          "elapsed_sec": 0.061044778999999494,
+          "n_configs": 12
+        },
+        {
+          "backend": "numpy",
+          "configs_per_sec": 30.03655275760372,
+          "elapsed_sec": 0.3995132230000067,
+          "n_configs": 12
+        },
+        {
+          "backend": "polars",
+          "configs_per_sec": 17.978755655082782,
+          "elapsed_sec": 0.6674544239999989,
+          "n_configs": 12
+        },
+        {
+          "backend": "pandas",
+          "configs_per_sec": 16.56761853986101,
+          "elapsed_sec": 0.724304459999999,
+          "n_configs": 12
+        }
+      ],
+      "max_parity_err_4way": 6.938893903907228e-18,
+      "max_parity_err_cpp_vs_numpy": 6.938893903907228e-18
+    },
+    "heatmaps": {
+      "gemini-3.1-flash-lite::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            -0.0757,
+            -0.0184,
+            0.1469,
+            0.1122,
+            -0.0338
+          ],
+          [
+            -0.0295,
+            0.0248,
+            0.1383,
+            0.106,
+            -0.0411
+          ],
+          [
+            -0.0468,
+            0.0041,
+            0.134,
+            0.1018,
+            -0.0278
+          ],
+          [
+            0.0028,
+            0.0592,
+            0.1894,
+            0.1547,
+            0.0145
+          ],
+          [
+            -0.0328,
+            0.0168,
+            0.1688,
+            0.1249,
+            -0.0226
+          ],
+          [
+            -0.0401,
+            0.0048,
+            0.135,
+            0.088,
+            -0.0539
+          ],
+          [
+            0.023,
+            0.058,
+            0.1761,
+            0.1307,
+            -0.008
+          ],
+          [
+            0.02,
+            0.0715,
+            0.183,
+            0.1422,
+            0.0099
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.1-flash-lite::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.16,
+            0.1982,
+            0.1191,
+            0.0815,
+            -0.0075
+          ],
+          [
+            0.237,
+            0.261,
+            0.1465,
+            0.0932,
+            0.0064
+          ],
+          [
+            0.1235,
+            0.1584,
+            0.0778,
+            0.0282,
+            -0.0474
+          ],
+          [
+            0.1646,
+            0.207,
+            0.1284,
+            0.0802,
+            -0.0102
+          ],
+          [
+            0.152,
+            0.2055,
+            0.1404,
+            0.097,
+            -0.0099
+          ],
+          [
+            0.2066,
+            0.2625,
+            0.1815,
+            0.1361,
+            0.0108
+          ],
+          [
+            0.1997,
+            0.2431,
+            0.1809,
+            0.1482,
+            0.0424
+          ],
+          [
+            0.207,
+            0.2479,
+            0.1888,
+            0.151,
+            0.0491
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.5-flash-lite::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.5279,
+            0.5356,
+            0.3054,
+            0.2647,
+            0.1634
+          ],
+          [
+            0.5277,
+            0.536,
+            0.3085,
+            0.2673,
+            0.1817
+          ],
+          [
+            0.502,
+            0.514,
+            0.2932,
+            0.2535,
+            0.162
+          ],
+          [
+            0.5473,
+            0.5499,
+            0.3129,
+            0.2735,
+            0.1896
+          ],
+          [
+            0.4836,
+            0.477,
+            0.2299,
+            0.1851,
+            0.0983
+          ],
+          [
+            0.4582,
+            0.4572,
+            0.2215,
+            0.1755,
+            0.0793
+          ],
+          [
+            0.4732,
+            0.4915,
+            0.2592,
+            0.2144,
+            0.1162
+          ],
+          [
+            0.4903,
+            0.51,
+            0.3043,
+            0.2632,
+            0.1519
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.5-flash-lite::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.0006,
+            0.0285,
+            0.0046,
+            -0.0076,
+            -0.052
+          ],
+          [
+            0.1034,
+            0.1169,
+            0.0596,
+            0.034,
+            -0.0125
+          ],
+          [
+            0.038,
+            0.0736,
+            0.0016,
+            -0.0203,
+            -0.0345
+          ],
+          [
+            0.0953,
+            0.1372,
+            0.07,
+            0.0499,
+            0.0155
+          ],
+          [
+            0.0612,
+            0.0947,
+            0.0361,
+            0.0186,
+            -0.0346
+          ],
+          [
+            0.1276,
+            0.1552,
+            0.0845,
+            0.0716,
+            -0.0025
+          ],
+          [
+            0.1505,
+            0.1789,
+            0.1148,
+            0.1115,
+            0.0402
+          ],
+          [
+            0.1317,
+            0.1765,
+            0.1245,
+            0.1188,
+            0.0555
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.7-flash::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.4111,
+            0.4459,
+            0.4195,
+            0.3457,
+            0.2259
+          ],
+          [
+            0.4053,
+            0.4422,
+            0.4064,
+            0.3376,
+            0.2071
+          ],
+          [
+            0.3779,
+            0.4197,
+            0.4051,
+            0.3465,
+            0.2246
+          ],
+          [
+            0.3981,
+            0.441,
+            0.4371,
+            0.3805,
+            0.2384
+          ],
+          [
+            0.3564,
+            0.3924,
+            0.3896,
+            0.3381,
+            0.1969
+          ],
+          [
+            0.3417,
+            0.3723,
+            0.3554,
+            0.2984,
+            0.1607
+          ],
+          [
+            0.3516,
+            0.3895,
+            0.3766,
+            0.3196,
+            0.2114
+          ],
+          [
+            0.3658,
+            0.4181,
+            0.4148,
+            0.3588,
+            0.2426
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.7-flash::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.2275,
+            0.1838,
+            0.0751,
+            0.0568,
+            0.0427
+          ],
+          [
+            0.2877,
+            0.2287,
+            0.0965,
+            0.0778,
+            0.0452
+          ],
+          [
+            0.2123,
+            0.1707,
+            0.0616,
+            0.0393,
+            0.014
+          ],
+          [
+            0.2195,
+            0.1905,
+            0.0941,
+            0.0701,
+            0.0421
+          ],
+          [
+            0.1826,
+            0.152,
+            0.0499,
+            0.0226,
+            -0.0192
+          ],
+          [
+            0.2104,
+            0.1737,
+            0.0741,
+            0.0447,
+            -0.0136
+          ],
+          [
+            0.2396,
+            0.213,
+            0.1266,
+            0.1028,
+            0.0459
+          ],
+          [
+            0.2407,
+            0.2209,
+            0.139,
+            0.1142,
+            0.0731
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.8-flash::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.3952,
+            0.3957,
+            0.3193,
+            0.2773,
+            0.287
+          ],
+          [
+            0.3737,
+            0.3703,
+            0.2966,
+            0.2517,
+            0.253
+          ],
+          [
+            0.3709,
+            0.3667,
+            0.3076,
+            0.271,
+            0.2644
+          ],
+          [
+            0.3812,
+            0.3848,
+            0.3405,
+            0.3069,
+            0.2952
+          ],
+          [
+            0.3413,
+            0.3254,
+            0.2857,
+            0.2543,
+            0.2511
+          ],
+          [
+            0.328,
+            0.3065,
+            0.2535,
+            0.2156,
+            0.2212
+          ],
+          [
+            0.3472,
+            0.3369,
+            0.2909,
+            0.258,
+            0.2753
+          ],
+          [
+            0.3671,
+            0.3863,
+            0.3383,
+            0.3053,
+            0.3054
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.8-flash::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.1733,
+            0.1559,
+            0.045,
+            0.0328,
+            -0.0002
+          ],
+          [
+            0.2873,
+            0.2426,
+            0.1087,
+            0.0968,
+            0.0486
+          ],
+          [
+            0.1929,
+            0.1643,
+            0.0497,
+            0.0366,
+            -0.0054
+          ],
+          [
+            0.2312,
+            0.2079,
+            0.1009,
+            0.0869,
+            0.0448
+          ],
+          [
+            0.2132,
+            0.1907,
+            0.0777,
+            0.0645,
+            0.0061
+          ],
+          [
+            0.2544,
+            0.231,
+            0.1207,
+            0.1067,
+            0.036
+          ],
+          [
+            0.2916,
+            0.2651,
+            0.1657,
+            0.1564,
+            0.0883
+          ],
+          [
+            0.2629,
+            0.2485,
+            0.1565,
+            0.1435,
+            0.0889
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      }
+    },
+    "panels": [
+      {
+        "best_cbb_pvalue_20k": 0.0429,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 21,
+          "quantile": 0.2,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 0.9102,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.4434,
+        "cost_2_0x_survival_rate": 0.4024,
+        "cpcv_elapsed_sec": 0.605,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          0,
+          3,
+          5,
+          19,
+          37,
+          68,
+          195,
+          506,
+          1039,
+          1349,
+          2473,
+          2526,
+          2264,
+          1052,
+          465,
+          289,
+          195,
+          385
+        ],
+        "mean_is_sharpe": 1.188,
+        "mean_oos_sharpe": 0.3011,
+        "model": "gemini-3.1-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.1-flash-lite::L0",
+        "pbo": 0.0647,
+        "prob_loss_oos": 0.2061,
+        "sharpe_degradation": 0.8869,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.15089,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 0,
+          "holding_days": 10,
+          "quantile": 0.1,
+          "weight_mode": "vol_filtered_ls"
+        },
+        "best_is_sharpe": 0.8102,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.4921,
+        "cost_2_0x_survival_rate": 0.4449,
+        "cpcv_elapsed_sec": 0.561,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          7,
+          11,
+          27,
+          132,
+          334,
+          542,
+          687,
+          1032,
+          1226,
+          1794,
+          1672,
+          2341,
+          1593,
+          650,
+          370,
+          195,
+          123,
+          134
+        ],
+        "mean_is_sharpe": 1.1932,
+        "mean_oos_sharpe": 0.2588,
+        "model": "gemini-3.1-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.1-flash-lite::L4",
+        "pbo": 0.2154,
+        "prob_loss_oos": 0.2272,
+        "sharpe_degradation": 0.9344,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.0596,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.397,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6289,
+        "cost_2_0x_survival_rate": 0.5808,
+        "cpcv_elapsed_sec": 0.596,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          105,
+          219,
+          414,
+          635,
+          1133,
+          1406,
+          1691,
+          2237,
+          2320,
+          1238,
+          751,
+          433,
+          175,
+          102
+        ],
+        "mean_is_sharpe": 1.3067,
+        "mean_oos_sharpe": 0.4626,
+        "model": "gemini-3.5-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.5-flash-lite::L0",
+        "pbo": 0.1075,
+        "prob_loss_oos": 0.1033,
+        "sharpe_degradation": 0.8441,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.20784,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 0,
+          "holding_days": 63,
+          "quantile": 0.05,
+          "weight_mode": "vol_filtered_ls"
+        },
+        "best_is_sharpe": 0.8114,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.4855,
+        "cost_2_0x_survival_rate": 0.4351,
+        "cpcv_elapsed_sec": 0.597,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          1,
+          6,
+          7,
+          20,
+          50,
+          171,
+          286,
+          387,
+          491,
+          575,
+          828,
+          1078,
+          1413,
+          1408,
+          1748,
+          1506,
+          1186,
+          817,
+          892
+        ],
+        "mean_is_sharpe": 1.118,
+        "mean_oos_sharpe": 0.3619,
+        "model": "gemini-3.5-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.5-flash-lite::L4",
+        "pbo": 0.1103,
+        "prob_loss_oos": 0.2287,
+        "sharpe_degradation": 0.7561,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.13254,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.1137,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6795,
+        "cost_2_0x_survival_rate": 0.6302,
+        "cpcv_elapsed_sec": 0.638,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          3,
+          14,
+          26,
+          88,
+          167,
+          357,
+          606,
+          904,
+          1641,
+          3184,
+          2894,
+          1679,
+          909,
+          218,
+          90,
+          46,
+          22,
+          22
+        ],
+        "mean_is_sharpe": 1.2656,
+        "mean_oos_sharpe": 0.2745,
+        "model": "gemini-3.7-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.7-flash::L0",
+        "pbo": 0.1682,
+        "prob_loss_oos": 0.2186,
+        "sharpe_degradation": 0.9911,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.14544,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.0761,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.5526,
+        "cost_2_0x_survival_rate": 0.5074,
+        "cpcv_elapsed_sec": 0.611,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          31,
+          60,
+          129,
+          241,
+          322,
+          430,
+          590,
+          770,
+          1286,
+          3082,
+          1098,
+          775,
+          778,
+          630,
+          2643
+        ],
+        "mean_is_sharpe": 1.2677,
+        "mean_oos_sharpe": 0.5966,
+        "model": "gemini-3.7-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.7-flash::L4",
+        "pbo": 0.0612,
+        "prob_loss_oos": 0.0862,
+        "sharpe_degradation": 0.6712,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.17929,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.35,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.0162,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6499,
+        "cost_2_0x_survival_rate": 0.6032,
+        "cpcv_elapsed_sec": 0.654,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          5,
+          17,
+          32,
+          78,
+          185,
+          443,
+          676,
+          879,
+          1432,
+          2090,
+          2585,
+          2587,
+          1371,
+          328,
+          112,
+          33,
+          8,
+          9
+        ],
+        "mean_is_sharpe": 1.1927,
+        "mean_oos_sharpe": 0.2543,
+        "model": "gemini-3.8-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.8-flash::L0",
+        "pbo": 0.1799,
+        "prob_loss_oos": 0.2573,
+        "sharpe_degradation": 0.9383,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.28824,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 42,
+          "quantile": 0.35,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 0.9075,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.5533,
+        "cost_2_0x_survival_rate": 0.5074,
+        "cpcv_elapsed_sec": 0.569,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          8,
+          35,
+          63,
+          138,
+          289,
+          493,
+          716,
+          1146,
+          1909,
+          2687,
+          1721,
+          1083,
+          740,
+          576,
+          1262
+        ],
+        "mean_is_sharpe": 1.228,
+        "mean_oos_sharpe": 0.5115,
+        "model": "gemini-3.8-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.8-flash::L4",
+        "pbo": 0.0418,
+        "prob_loss_oos": 0.1007,
+        "sharpe_degradation": 0.7165,
+        "tickforge_bonf_pass_count": 0
+      }
+    ],
+    "total_configs": 128000,
+    "total_cpcv_evaluations": 1647360000
+  },
+  "schema_version": "2.1",
   "spend_summary": {
     "gcp_bq_load_usd": 0.0,
     "gcp_cap_usd": 25.0,

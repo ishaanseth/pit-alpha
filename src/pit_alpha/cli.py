@@ -175,5 +175,29 @@ def worker_expand() -> None:
     run_remote_expansion()
 
 
+@app.command("pbo-prep")
+def pbo_prep() -> None:
+    """Build aligned 8-panel signal/price matrices & 4-way C++ benchmark on Cloud Run."""
+    from pit_alpha.pbo_runner import run_pbo_prep
+
+    run_pbo_prep()
+
+
+@app.command("pbo-shard")
+def pbo_shard() -> None:
+    """Run one parallel C++20 walk-forward sweep shard on Cloud Run Jobs."""
+    from pit_alpha.pbo_runner import run_pbo_shard
+
+    run_pbo_shard()
+
+
+@app.command("pbo-agg")
+def pbo_agg() -> None:
+    """Merge 128k shards, compute 1.65B CPCV/PBO paths + 20k CBB, and load BigQuery."""
+    from pit_alpha.pbo_runner import run_pbo_agg
+
+    run_pbo_agg()
+
+
 def main() -> None:
     app()

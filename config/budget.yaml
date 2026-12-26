@@ -20,8 +20,8 @@ gcp:
   instance_template: "pit-alpha-worker-template"
   killswitch_function: "mb-budget-killswitch"
   budget_alerts_topic: "budget-alerts"
-  cumulative_cap_usd: 25.00
-  single_launch_cap_usd: 10.00
+  cumulative_cap_usd: 40.00
+  single_launch_cap_usd: 35.00
   bq_max_bytes_billed: 10737418240
   worker_machine_type: "c2d-highcpu-8"
   worker_vcpus: 8

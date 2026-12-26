@@ -20,6 +20,7 @@
     sortDir: -1,
     paretoMode: "l0",
     formFilter: "overall",
+    hmPanel: "gemini-3.8-flash::L4",
   };
 
   function showTip(evt, title, lines) {
@@ -129,7 +130,13 @@
       `${c.active_audit_filings.toLocaleString()} (${c.n_firms_audit} firms; ${c.window_counts_audit.PRE} PRE / ${c.window_counts_audit.POST} POST)`
     );
     set("ld-tiers", `L0 → L1+L2 → L3 → L4 (Pass 0–2)`);
-    set("ld-spend", `$${s.gemini_total_usd.toFixed(2)} / ~$1.80 ($0.00/hr idle)`);
+    set("ld-spend", `$${s.gemini_total_usd.toFixed(2)} / ~$5.30 ($0.00/hr idle)`);
+    if (d.pbo_cpcv_v3) {
+      set(
+        "ld-pbo",
+        `${d.pbo_cpcv_v3.total_configs.toLocaleString()} configs · ${(d.pbo_cpcv_v3.total_cpcv_evaluations / 1e9).toFixed(2)}B CPCV paths`
+      );
+    }
     set("ld-cutoffs", `2025-01-31 (3.1) · 2026-03-31 (3.5–4)`);
   }
 
@@ -697,21 +704,22 @@
     });
     hostA.appendChild(svgA);
 
-    // Panel B: Backtest Throughput
+    // Panel B: 4-Way Backtest Throughput (C++20 vs NumPy / Polars / pandas)
     const bt = d.backtest_21d_10bps_l4;
     const benches = [...bt.benchmarks].sort((a, b) => b.configs_per_sec - a.configs_per_sec);
-    const maxCps = Math.max(...benches.map((b) => b.configs_per_sec)) * 1.15;
-    const HB = 132;
+    const maxCps = Math.max(...benches.map((b) => b.configs_per_sec)) * 1.18;
+    const HB = 20 + benches.length * 34;
     const svgB = svgEl("svg", { viewBox: `0 0 ${W} ${HB}`, role: "img", "aria-label": "Backtest backend throughput" });
     benches.forEach((b, i) => {
-      const y = 14 + i * 38;
-      const bw = (b.configs_per_sec / maxCps) * (pw * 0.9);
-      const col = b.backend === "numpy" ? C.l4 : C.muted;
-      svgB.appendChild(svgEl("text", { x: ml - 10, y: y + 14, fill: C.ink, "font-family": C.mono, "font-size": 11, "text-anchor": "end" }, b.backend));
-      const rect = svgEl("rect", { x: ml, y: y + 2, width: bw, height: 16, fill: col });
-      bindTip(rect, `${b.backend} backend`, [`Throughput: ${b.configs_per_sec.toFixed(2)} configs/sec`, `Elapsed (12 configs): ${b.elapsed_sec.toFixed(3)}s`, `Max parity err: ${bt.max_parity_err.toExponential(2)}`]);
+      const y = 12 + i * 34;
+      const bw = Math.max(4, (b.configs_per_sec / maxCps) * (pw * 0.88));
+      const col = b.backend === "cpp" ? C.l4 : b.backend === "numpy" ? C.l0 : C.muted;
+      const lbl = b.backend === "cpp" ? "C++20 pybind11" : b.backend;
+      svgB.appendChild(svgEl("text", { x: ml - 10, y: y + 13, fill: C.ink, "font-family": C.mono, "font-size": 10.5, "text-anchor": "end" }, lbl));
+      const rect = svgEl("rect", { x: ml, y: y + 2, width: bw, height: 15, fill: col });
+      bindTip(rect, `${lbl} backend`, [`Throughput: ${b.configs_per_sec.toFixed(2)} configs/sec`, `Elapsed (12 configs): ${b.elapsed_sec.toFixed(3)}s`, `Max 4-way parity err: ${bt.max_parity_err.toExponential(2)}`]);
       svgB.appendChild(rect);
-      svgB.appendChild(svgEl("text", { x: ml + bw + 8, y: y + 14, fill: col, "font-family": C.mono, "font-size": 10.5 }, `${b.configs_per_sec.toFixed(1)} cfg/s`));
+      svgB.appendChild(svgEl("text", { x: ml + bw + 8, y: y + 13, fill: col, "font-family": C.mono, "font-size": 10.2 }, `${b.configs_per_sec.toFixed(1)} cfg/s`));
     });
     hostB.appendChild(svgB);
 
@@ -726,6 +734,86 @@
         .map(([k, v]) => `<div class="ledger-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)
         .join("");
     }
+  }
+
+  /* FIGURE 6A & 6B: Phase 3 PBO L0 vs L4 + Interactive 2D Net Sharpe Heatmap */
+  function renderFig6(d) {
+    const pbo = d.pbo_cpcv_v3;
+    const hostA = document.getElementById("fig6a");
+    const hostB = document.getElementById("fig6b");
+    if (!pbo || !hostA || !hostB) return;
+    hostA.innerHTML = "";
+    hostB.innerHTML = "";
+
+    const W = 540, H = 310;
+    const ml = 138, mr = 64, mt = 28, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const sx = (v) => ml + (Math.min(0.30, v) / 0.30) * pw;
+
+    const svgA = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "PBO comparison L0 vs L4" });
+    [0, 0.05, 0.10, 0.15, 0.20, 0.25].forEach((t) => {
+      const x = sx(t);
+      svgA.appendChild(svgEl("line", { x1: x, y1: mt, x2: x, y2: H - mb, stroke: C.rule, "stroke-width": 1 }));
+      svgA.appendChild(svgEl("text", { x, y: H - 10, fill: C.muted, "font-family": C.mono, "font-size": 10, "text-anchor": "middle" }, `${(t * 100).toFixed(0)}%`));
+    });
+    svgA.appendChild(svgEl("circle", { cx: ml, cy: 12, r: 3.5, fill: C.l0 }));
+    svgA.appendChild(svgEl("text", { x: ml + 8, y: 15, fill: C.l0, "font-family": C.mono, "font-size": 9.5 }, "L0 Raw PBO (%)"));
+    svgA.appendChild(svgEl("circle", { cx: ml + 118, cy: 12, r: 3.5, fill: C.l4 }));
+    svgA.appendChild(svgEl("text", { x: ml + 126, y: 15, fill: C.l4, "font-family": C.mono, "font-size": 9.5 }, "L4 Blinded PBO (%)"));
+
+    const step = ph / pbo.panels.length;
+    pbo.panels.forEach((p, i) => {
+      const y = mt + step * (i + 0.5);
+      const col = p.condition === "L4" ? C.l4 : C.l0;
+      svgA.appendChild(svgEl("text", { x: ml - 8, y: y + 3.5, fill: C.ink, "font-family": C.mono, "font-size": 10, "text-anchor": "end" }, `${shortModel(p.model)} ${p.condition}`));
+      svgA.appendChild(svgEl("line", { x1: ml, y1: y, x2: sx(p.pbo), y2: y, stroke: col, "stroke-width": 1.6 }));
+      const dot = svgEl("circle", { cx: sx(p.pbo), cy: y, r: 4.2, fill: col });
+      bindTip(dot, `${p.model} · ${p.condition}`, [
+        `PBO: ${(p.pbo * 100).toFixed(2)}% (12,870 CPCV splits)`,
+        `Mean IS -> OOS Sharpe: ${p.mean_is_sharpe.toFixed(2)} -> ${p.mean_oos_sharpe.toFixed(2)}`,
+        `Best IS CBB p (20k draws): ${p.best_cbb_pvalue_20k.toFixed(4)}`,
+        `1.5x / 2.0x cost survival: ${(p.cost_1_5x_survival_rate * 100).toFixed(1)}% / ${(p.cost_2_0x_survival_rate * 100).toFixed(1)}%`,
+        `tickforge Bonferroni pass: ${p.tickforge_bonf_pass_count} / ${p.n_configs.toLocaleString()}`,
+      ]);
+      svgA.appendChild(dot);
+      svgA.appendChild(svgEl("text", { x: sx(p.pbo) + 7, y: y + 3.5, fill: col, "font-family": C.mono, "font-size": 9.8 }, `${(p.pbo * 100).toFixed(1)}%`));
+    });
+    hostA.appendChild(svgA);
+
+    // Panel B: Interactive 2D Net Sharpe Heatmap (8 holding days x 5 quantiles)
+    const hm = pbo.heatmaps[state.hmPanel] || Object.values(pbo.heatmaps)[0];
+    const pInfo = pbo.panels.find((p) => p.panel_key === state.hmPanel) || pbo.panels[0];
+    const svgB = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "2D Net Sharpe parameter heatmap" });
+    const hml = 62, hmr = 18, hmt = 30, hmb = 34;
+    const rowsH = hm.holding_days.length;
+    const colsQ = hm.quantiles.length;
+    const cellW = (W - hml - hmr) / colsQ;
+    const cellH = (H - hmt - hmb) / rowsH;
+
+    hm.quantiles.forEach((q, j) => {
+      svgB.appendChild(svgEl("text", { x: hml + (j + 0.5) * cellW, y: hmt - 10, fill: C.muted, "font-family": C.mono, "font-size": 10, "text-anchor": "middle" }, `q=${(q * 100).toFixed(0)}%`));
+    });
+    hm.holding_days.forEach((h, i) => {
+      svgB.appendChild(svgEl("text", { x: hml - 8, y: hmt + (i + 0.5) * cellH + 3.5, fill: C.muted, "font-family": C.mono, "font-size": 10, "text-anchor": "end" }, `${h}d`));
+      hm.quantiles.forEach((q, j) => {
+        const val = hm.mean_net_sharpe_10bps[i][j];
+        const x = hml + j * cellW;
+        const y = hmt + i * cellH;
+        const norm = Math.max(-1, Math.min(1, val / 0.55));
+        const fill = norm >= 0
+          ? `rgba(138, 180, 201, ${(0.08 + norm * 0.58).toFixed(2)})`
+          : `rgba(201, 138, 91, ${(0.08 + Math.abs(norm) * 0.58).toFixed(2)})`;
+        const rect = svgEl("rect", { x: x + 1, y: y + 1, width: cellW - 2, height: cellH - 2, fill, stroke: C.bg, "stroke-width": 1 });
+        bindTip(rect, `${pInfo.model} ${pInfo.condition} (${h}d, q=${(q * 100).toFixed(0)}%)`, [
+          `Mean Net Sharpe (10 bps, t+1): ${fmtSigned(val, 4)}`,
+          `Panel PBO: ${(pInfo.pbo * 100).toFixed(1)}% · OOS Sharpe: ${pInfo.mean_oos_sharpe.toFixed(2)}`,
+        ]);
+        svgB.appendChild(rect);
+        svgB.appendChild(svgEl("text", { x: x + cellW / 2, y: y + cellH / 2 + 3.5, fill: C.ink, "font-family": C.mono, "font-size": 9.8, "text-anchor": "middle", "pointer-events": "none" }, fmtSigned(val, 2)));
+      });
+    });
+    svgB.appendChild(svgEl("text", { x: hml + (W - hml - hmr) / 2, y: H - 10, fill: C.muted, "font-family": C.mono, "font-size": 9.5, "text-anchor": "middle" }, `PBO ${(pInfo.pbo * 100).toFixed(1)}% · IS ${pInfo.mean_is_sharpe.toFixed(2)} → OOS ${pInfo.mean_oos_sharpe.toFixed(2)} · CBB p=${pInfo.best_cbb_pvalue_20k.toFixed(3)}`));
+    hostB.appendChild(svgB);
   }
 
   function wireControls() {
@@ -767,6 +855,14 @@
       });
     });
 
+    const hmSel = document.getElementById("hm-panel-select");
+    if (hmSel) {
+      hmSel.addEventListener("change", () => {
+        state.hmPanel = hmSel.value;
+        if (DATA) renderFig6(DATA);
+      });
+    }
+
     const copyBtn = document.getElementById("copy-bibtex");
     const bibEl = document.getElementById("bibtex-text");
     if (copyBtn && bibEl) {
@@ -802,6 +898,7 @@
         renderFig3(d);
         renderFig4(d);
         renderFig5(d);
+        renderFig6(d);
       })
       .catch((err) => {
         const tbody = document.getElementById("leaderboard-tbody");

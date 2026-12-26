@@ -18,6 +18,7 @@
         <a href="#figures">Figures</a>
         <a href="#masking-ladder">Masking Ladder</a>
         <a href="#leakage-audit">Leakage Audit</a>
+        <a href="#pbo-surface">PBO Surface</a>
         <a href="#methodology">Methodology</a>
         <a href="#cite">Cite</a>
       </nav>
@@ -48,7 +49,8 @@
           <div class="ledger-row"><dt>Clean Universe</dt><dd id="ld-universe">586 public equities (54 delisted)</dd></div>
           <div class="ledger-row"><dt>Active Audit Filings</dt><dd id="ld-filings">1,510 (456 firms; 763 PRE / 747 POST)</dd></div>
           <div class="ledger-row"><dt>Masking Tiers</dt><dd id="ld-tiers">L0 &rarr; L1+L2 &rarr; L3 &rarr; L4 (Pass 0–2)</dd></div>
-          <div class="ledger-row"><dt>Total Gemini / GCP Spend</dt><dd id="ld-spend">$29.87 / ~$1.80 ($0.00/hr idle)</dd></div>
+          <div class="ledger-row"><dt>Total Gemini / GCP Spend</dt><dd id="ld-spend">$29.87 / ~$5.30 ($0.00/hr idle)</dd></div>
+          <div class="ledger-row"><dt>Walk-Forward / CPCV Grid</dt><dd id="ld-pbo">128,000 configs · 1.65B CPCV paths</dd></div>
           <div class="ledger-row"><dt>Cutoff Windows</dt><dd id="ld-cutoffs">2025-01-31 (3.1) &middot; 2026-03-31 (3.5+)</dd></div>
         </dl>
       </aside>
@@ -193,7 +195,7 @@
             <div id="fig5a" class="svg-host"></div>
           </div>
           <div class="panel-slot">
-            <div class="panel-label">PANEL B &middot; BACKEND THROUGHPUT (CONFIGS/SEC) &amp; STRATEGY RISK LEDGER</div>
+            <div class="panel-label">PANEL B &middot; 4-WAY BACKEND THROUGHPUT (C++20 vs. NUMPY / POLARS / PANDAS)</div>
             <div id="fig5b" class="svg-host"></div>
             <dl class="ledger compact-ledger" id="bt-ledger"></dl>
           </div>
@@ -203,8 +205,51 @@
           top-600 XBRL revenue universe yields <code>586</code> public-equity issuers with <code>54</code> true 2023&ndash;2026 delistings/acquisitions,
           concentrated in Small (<code>12.8%</code>) and Mid (<code>11.3%</code>) terciles versus Large (<code>6.1%</code>). Imputing <code>&minus;30%</code>
           terminal returns shifts mean 21-day audit return only <code>&minus;4.1 bps</code> (<code>+1.20% &rarr; +1.16%</code>). Across <code>995</code> trading
-          days and <code>12</code> configurations, NumPy, Polars, and pandas agree to machine epsilon (<code>max error = 6.94e-18</code>), with NumPy executing
-          <code>3.2&times;</code> faster than Polars and <code>3.4&times;</code> faster than pandas.
+          days and <code>12</code> configurations on Cloud Run, the Phase 3 C++20 <code>pybind11</code> engine (<code>pit_alpha_core</code>) matches NumPy,
+          Polars, and pandas to machine epsilon (<code>max error = 6.94e-18</code>) while running <strong>6.5&times; faster than NumPy</strong>,
+          <strong>10.9&times; faster than Polars</strong>, and <strong>11.9&times; faster than pandas</strong>.
+        </p>
+      </div>
+
+      <div id="pbo-surface" class="fig-block">
+        <div class="fig-header-row">
+          <div>
+            <p class="section-kicker">FIGURE 6 &middot; PHASE 3 C++20 OVERFITTING AUDIT (200 CLOUD RUN vCPUs)</p>
+            <h2>Walk-Forward PBO &amp; Parameter-Sensitivity Surface (128,000 Configs)</h2>
+          </div>
+          <label class="select-wrap" for="hm-panel-select">
+            <span class="select-label">Heatmap Panel</span>
+            <select id="hm-panel-select" class="mono-select">
+              <option value="gemini-3.8-flash::L4">gemini-3.8-flash · L4</option>
+              <option value="gemini-3.8-flash::L0">gemini-3.8-flash · L0</option>
+              <option value="gemini-3.7-flash::L4">gemini-3.7-flash · L4</option>
+              <option value="gemini-3.7-flash::L0">gemini-3.7-flash · L0</option>
+              <option value="gemini-3.5-flash-lite::L4">gemini-3.5-flash-lite · L4</option>
+              <option value="gemini-3.5-flash-lite::L0">gemini-3.5-flash-lite · L0</option>
+              <option value="gemini-3.1-flash-lite::L4">gemini-3.1-flash-lite · L4</option>
+              <option value="gemini-3.1-flash-lite::L0">gemini-3.1-flash-lite · L0</option>
+            </select>
+          </label>
+        </div>
+        <div class="two-col">
+          <div class="panel-slot">
+            <div class="panel-label">PANEL A &middot; PROBABILITY OF BACKTEST OVERFITTING (PBO %, 12,870 CPCV SPLITS)</div>
+            <div id="fig6a" class="svg-host"></div>
+          </div>
+          <div class="panel-slot">
+            <div class="panel-label">PANEL B &middot; 2D NET SHARPE HEATMAP (HOLDING DAYS &times; QUANTILE, 10 BPS)</div>
+            <div id="fig6b" class="svg-host"></div>
+          </div>
+        </div>
+        <p class="reading-note">
+          <strong>Reading Figure 6.</strong> Across <code>128,000</code> walk-forward configurations (<code>8</code> signal panels &times; <code>16,000</code>
+          strategies spanning 8 holding horizons, 5 quantiles, next-open delays <code>t+1/t+2</code>, 8 weighting/overlay modes including 52-week-high
+          momentum &amp; inverse-volatility scaling, exponential decay, and <code>1.0&times;/1.5&times;/2.0&times;</code> cost stress) and
+          <code>1.65 billion</code> exact <code>C(16,8) = 12,870</code> Combinatorial Purged Cross-Validation evaluations, <strong>zero strategies
+          (<code>0 / 128,000</code>)</strong> pass the strict <code>tickforge</code> Bonferroni bar (<code>p &lt; 3.91e-7</code> + 20,000-draw 6-month
+          circular block bootstrap). Every panel suffers <code>0.67&ndash;0.99</code> IS&rarr;OOS Sharpe degradation, while blinding (<code>L4</code>) cuts PBO
+          sharply on stronger Flash models (<code>3.8-flash</code>: <code>18.0% &rarr; 4.2%</code>; <code>3.7-flash</code>: <code>16.8% &rarr; 6.1%</code>).
+          The full 128k surface is archived in BigQuery (<code>pit_alpha.pbo_sweep_surface</code>).
         </p>
       </div>
     </section>
@@ -239,13 +284,14 @@
           </p>
         </div>
         <div class="method-item">
-          <h3>Resolution of v1.0 <code>0.5043</code> L4 Gold F1 Ceiling</h3>
-          <p id="method-l4note">
-            In v1.0, L4 Gold F1 scored the shared upstream L4 input dossier against XBRL ratios (yielding an identical <code>0.5043</code> overall /
-            <code>0.5692</code> 10-K / <code>0.4200</code> 10-Q ceiling across models) while <code>gemini-4-hydrogen</code> pooled 102 masking-gap filings.
-            In v2.0, every model is evaluated strictly on the identical <code>n=42</code> Gold set: <code>L0 F1</code> scores raw XBRL dollar extraction,
-            <code>L4 F1</code> scores each model's own blinded signal extraction (guidance, liquidity, going-concern, and directional tone preservation), and
-            the <code>0.5043</code> upstream anonymizer ratio ceiling is reported separately.
+          <h3>Phase 3 C++20 Engine &amp; <code>tickforge</code> Pass Bar</h3>
+          <p>
+            The isolated C++20 <code>pybind11</code> + OpenMP core (<code>cpp/src/pit_alpha_core.cpp</code>) executes the <code>128,000</code>-config
+            walk-forward grid across 50 parallel 4-vCPU Cloud Run Job tasks (200 vCPUs) and computes exact <code>C(16,8) = 12,870</code> CPCV splits
+            (<code>1.65B</code> evaluations) in <code>~0.6s</code> per panel. Strategy variations and multiple-testing guardrails follow
+            <a href="https://github.com/ishaanseth/tickforge" target="_blank" rel="noopener"><code>tickforge</code></a>'s point-in-time discipline:
+            next-open execution delays, 52-week-high momentum &amp; volatility overlays, Newey-West 6-lag t-stats vs. Bonferroni <code>0.05 / N</code>,
+            20,000-draw 6-month circular block bootstrap, and <code>1.5&times;/2.0&times;</code> transaction-cost stress tests.
           </p>
         </div>
       </div>

@@ -1,0 +1,14 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "docker/cpp-worker.Dockerfile"
+      - "-t"
+      - "us-central1-docker.pkg.dev/$PROJECT_ID/mutantbench/pit-alpha-cpp-worker:${_TAG}"
+      - "."
+images:
+  - "us-central1-docker.pkg.dev/$PROJECT_ID/mutantbench/pit-alpha-cpp-worker:${_TAG}"
+substitutions:
+  _TAG: "phase5-cpp"
+timeout: "900s"

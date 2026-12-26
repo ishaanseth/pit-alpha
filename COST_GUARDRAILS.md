@@ -256,11 +256,12 @@ Full Parquet datasets, L4 dossiers, Batch outputs, and Hugging Face staging file
 - **Batch spend:** `$27.2805` (`$0.00` in-flight; 100% GCS state reuse across Phase 3 and Phase 4 expansion).
 - **Remaining Gemini cap headroom:** **`$10.1333`** under `$40.00` PIT-Alpha cap.
 
-### Actual GCP Spend (`data/gcp_ledger.sqlite`: **`$1.80`** Est. vs. **`$25.00`** Cap)
+### Actual GCP Spend (`data/gcp_ledger.sqlite`: **`$5.30`** Est. vs. **`$40.00`** Cap / **`$50.00`** Monthly Kill-Switch)
 
 | Component | Usage | Est. Gross Cost (USD) |
 |---|---|---:|
 | Spot VM (`1 × c2d-highcpu-8`, `us-central1-a`) | 3 launches recorded in `gcp_ledger.sqlite` (Phase 3 + Phase 4 expansion) | `$1.80` |
-| Cloud Build (`pit-alpha-worker:phase3/phase4`) | Within 120 free build-min/day | `$0.00` |
-| BigQuery Load Jobs (`audit_filings`, `l4_dossiers`, `llm_ledger`) | Free batch Load Jobs (zero streaming) | `$0.00` |
-| Post-teardown idle verification (`gcloud compute instances/disks list`) | `instances=[]`, `disks=[]` | **`$0.00/hr`** |
+| Cloud Run Jobs (`50 × 4 = 200 vCPUs` + `1 × 8 vCPU` agg) | Phase 3 128k walk-forward / 1.65B CPCV-PBO sweep (`11m 42s` total) | `$3.50` |
+| Cloud Build (`pit-alpha-worker:phase3/phase4`, `pit-alpha-cpp-worker:phase5-cpp`) | Within 120 free build-min/day | `$0.00` |
+| BigQuery Load Jobs (`audit_filings`, `l4_dossiers`, `llm_ledger`, `pbo_sweep_surface`, `pbo_panel_summary`) | Free batch Load Jobs (zero streaming) | `$0.00` |
+| Post-teardown idle verification (`gcloud compute instances/disks list`, `gcloud run jobs list`) | `instances=[]`, `disks=[]`, `run_jobs=[]` | **`$0.00/hr`** |

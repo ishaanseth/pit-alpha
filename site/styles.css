@@ -219,6 +219,24 @@ h3 {
   cursor: pointer;
 }
 .copy-btn:hover { border-color: var(--accent-l4); color: var(--accent-l4); }
+.select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.mono-select {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding: 0.42rem 0.65rem;
+  cursor: pointer;
+}
+.mono-select:focus { outline: 1px solid var(--accent-l4); }
 
 /* Table 1: Tufte-style Hairline Leaderboard */
 .table-wrap { overflow-x: auto; }

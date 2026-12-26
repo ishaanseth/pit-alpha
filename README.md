@@ -45,11 +45,14 @@ Temporal DiD aligns `PRE`/`POST` windows strictly to each model's documented cut
 | `identity_memorization_gap` | `gemini-3.7-flash` | `36` firms / `102` | `-0.1216` | `[-0.3853, +0.0939]` | `0.262` |
 | `identity_memorization_gap` | `gemini-3.6-flash` | `36` firms / `102` | `+0.0892` | `[-0.2796, +0.3457]` | `0.684` |
 
-### 4. Survivorship, Backtest Parity & Spend Audit
+### 4. Phase 3 C++20 Engine, 128k Walk-Forward Sweep & 1.65B CPCV/PBO Audit
 
+- **C++20 (`pybind11` + OpenMP) Backend (`cpp/src/pit_alpha_core.cpp`):** Exact 4-way parity (`max error = 6.94e-18 <= 1e-9`) vs. NumPy, Polars, and pandas on Cloud Run (`196.6 configs/s` vs. NumPy `30.0`, Polars `18.0`, pandas `16.6` — **6.5× faster than NumPy**, **10.9× faster than Polars**, **11.9× faster than pandas**).
+- **128,000 Configs & 1.65 Billion CPCV Paths (200 Cloud Run vCPUs, `$0` Gemini):** Evaluated `8` cached signal panels (`3.1/3.5/3.7/3.8` × `L0/L4`) × `16,000` strategy variations (`8` horizons × `5` quantiles × `t+1/t+2` open delays × `8` weighting/overlay modes including 52-week-high momentum & inverse-vol scaling × `5` exponential decay half-lives × `5` cost tiers + `1.5×/2.0×` cost stress) and exact `C(16,8) = 12,870` Combinatorial Purged Cross-Validation splits per panel:
+  - **Strict [`tickforge`](https://github.com/ishaanseth/tickforge) Bonferroni pass bar (`p < 3.91e-7` + 20,000-draw 6-month circular block bootstrap + `1.5×` cost survival):** **`0 / 128,000`** strategies pass (`best CBB p = 0.0429–0.2882`), with `0.67–0.99` IS→OOS Sharpe degradation across every panel.
+  - **L0 vs. L4 Overfitting:** On `3.8-flash` and `3.7-flash`, L4 blinding cut PBO sharply (`18.0% -> 4.2%` and `16.8% -> 6.1%`) and doubled OOS Sharpe (`0.25 -> 0.51`, `0.27 -> 0.60`). Full 128k surface archived in BigQuery (`pit_alpha.pbo_sweep_surface`, `pit_alpha.pbo_panel_summary`, `$0.00` free Load Jobs).
 - **Survivorship Hygiene:** `586` public-equity issuers (`14` private debt-only/subsidiary filers excluded from `600`; `54` true 2023–2026 delistings; missing-price rates `10.07%` PRE / `9.56%` POST). On the `1,510` active audit filings, `1,508` had 21d returns (`0.13%` missing; `+1.20%` survivors vs. `+1.16%` with `-30%` delisting imputation).
-- **Vectorized Backtest Engine (21d, 10 bps, L4 blinded, `995` days, `12` configs):** Max parity error across NumPy / pandas / Polars = **`6.94e-18`** (<= `1e-9`). Gross Sharpe `0.1253`, Net Sharpe `0.0395`, DSR (`12` trials) `0.0197`, turnover `3.86x/yr`, break-even `14.61 bps`. Throughput (`c2d-highcpu-8`): **NumPy `141.30 configs/s`**, **Polars `43.79 configs/s`**, **pandas `41.27 configs/s`**.
-- **Cumulative Spend & Idle Proof:** Gemini API SQLite ledger = **`$29.8667`** total across `19,518` calls (`$2.5862` live + `$27.2805` Batch; `$10.13` under `$40.00` cap); GCP Spot ledger estimate = **`$1.80`** (`$0.00` BigQuery free Load Jobs); post-teardown verified **`$0.00/hr` idle** (`instances=[]`, `disks=[]`).
+- **Cumulative Spend & Idle Proof:** Gemini API SQLite ledger = **`$29.8667`** total (`$0.00` Phase 3 spend; `$10.13` under `$40.00` cap); cumulative GCP estimate = **`$5.30`** (`$1.80` Spot + `$3.50` 200-vCPU Cloud Run Jobs; `$0.00` BigQuery Load Jobs); post-cleanup verified **`$0.00/hr` idle** (`instances=[]`, `disks=[]`, `run_jobs=[]`).
 
 ## Local Quickstart (`$0` Spend)
 
