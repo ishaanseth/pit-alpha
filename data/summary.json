@@ -1,0 +1,2415 @@
+{
+  "backtest_21d_10bps_l4": {
+    "benchmarks": [
+      {
+        "backend": "cpp",
+        "configs_per_sec": 196.5770078387883,
+        "elapsed_sec": 0.061044778999999494,
+        "n_configs": 12
+      },
+      {
+        "backend": "numpy",
+        "configs_per_sec": 30.03655275760372,
+        "elapsed_sec": 0.3995132230000067,
+        "n_configs": 12
+      },
+      {
+        "backend": "polars",
+        "configs_per_sec": 17.978755655082782,
+        "elapsed_sec": 0.6674544239999989,
+        "n_configs": 12
+      },
+      {
+        "backend": "pandas",
+        "configs_per_sec": 16.56761853986101,
+        "elapsed_sec": 0.724304459999999,
+        "n_configs": 12
+      }
+    ],
+    "max_parity_err": 6.938893903907228e-18,
+    "metrics": {
+      "annualized_turnover": 3.85929648241206,
+      "break_even_bps": 14.605224434279789,
+      "deflated_sharpe_ratio": 0.019708676710990136,
+      "gross_sharpe": 0.125347761429767,
+      "n_days": 995,
+      "n_trials": 12,
+      "net_sharpe": 0.039533505765439805
+    }
+  },
+  "bigquery_tables_loaded": [
+    "l4_dossiers",
+    "llm_ledger",
+    "pbo_panel_summary",
+    "pbo_sweep_surface"
+  ],
+  "completed_utc": "2026-12-26T17:19:14.994859+00:00",
+  "corpus": {
+    "active_audit_filings": 1510,
+    "form_counts_audit": {
+      "10-K": 91,
+      "10-Q": 1419
+    },
+    "gold_filings": 42,
+    "n_firms_audit": 456,
+    "n_models_evaluated": 9,
+    "paired_masking_gap_filings": 102,
+    "reid_probe_filings": 200,
+    "window_counts_audit": {
+      "POST": 747,
+      "PRE": 763
+    }
+  },
+  "dry_run_cost_table": [
+    {
+      "executed": true,
+      "model": "gemini-3.5-flash-lite",
+      "n_requests": 200,
+      "projected_usd": 0.1333,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-helium",
+      "n_requests": 84,
+      "projected_usd": 0.6434,
+      "purpose": "gold",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-4-neon",
+      "n_requests": 200,
+      "projected_usd": 1.033,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.7-flash",
+      "n_requests": 84,
+      "projected_usd": 0.3217,
+      "purpose": "gold",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.8-flash",
+      "n_requests": 84,
+      "projected_usd": 0.3217,
+      "purpose": "gold",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-4-carbon",
+      "n_requests": 84,
+      "projected_usd": 1.7157,
+      "purpose": "gold",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.6-flash",
+      "n_requests": 84,
+      "projected_usd": 0.5147,
+      "purpose": "gold",
+      "skip_reason": null,
+      "spent_before_usd": 12.4902,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.6-flash",
+      "n_requests": 200,
+      "projected_usd": 0.4132,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 12.7203,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.7-flash",
+      "n_requests": 200,
+      "projected_usd": 0.2582,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 12.8591,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.8-flash",
+      "n_requests": 200,
+      "projected_usd": 0.2582,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 13.3798,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-helium",
+      "n_requests": 200,
+      "projected_usd": 0.5165,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 13.3798,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-4-carbon",
+      "n_requests": 200,
+      "projected_usd": 1.3773,
+      "purpose": "reid_batch",
+      "skip_reason": null,
+      "spent_before_usd": 15.2578,
+      "tier": "Tier_A"
+    },
+    {
+      "executed": true,
+      "model": "gemini-helium",
+      "n_requests": 120,
+      "projected_usd": 0.9228,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 16.016,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-4-neon",
+      "n_requests": 120,
+      "projected_usd": 1.8456,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 16.6134,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-4-carbon",
+      "n_requests": 120,
+      "projected_usd": 2.4608,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 18.0108,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.8-flash",
+      "n_requests": 120,
+      "projected_usd": 0.4614,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 19.0685,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.7-flash",
+      "n_requests": 120,
+      "projected_usd": 0.4614,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 19.2644,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.6-flash",
+      "n_requests": 120,
+      "projected_usd": 0.7383,
+      "purpose": "masking_gap",
+      "skip_reason": null,
+      "spent_before_usd": 19.4561,
+      "tier": "Tier_B"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.8-flash",
+      "n_requests": 3020,
+      "projected_usd": 11.2764,
+      "purpose": "bulk",
+      "skip_reason": null,
+      "spent_before_usd": 19.7837,
+      "tier": "Tier_C"
+    },
+    {
+      "executed": false,
+      "model": "gemini-3.6-flash",
+      "n_requests": 3020,
+      "projected_usd": 18.0423,
+      "purpose": "bulk",
+      "skip_reason": "projected 42.87 > auto ceiling 38.00",
+      "spent_before_usd": 24.8257,
+      "tier": "Tier_C"
+    },
+    {
+      "executed": true,
+      "model": "gemini-3.7-flash",
+      "n_requests": 3020,
+      "projected_usd": 11.2764,
+      "purpose": "bulk",
+      "skip_reason": null,
+      "spent_before_usd": 24.8257,
+      "tier": "Tier_C"
+    },
+    {
+      "executed": false,
+      "model": "gemini-helium",
+      "n_requests": 3020,
+      "projected_usd": 22.5529,
+      "purpose": "bulk",
+      "skip_reason": "projected 52.42 > auto ceiling 38.00",
+      "spent_before_usd": 29.8667,
+      "tier": "Tier_C"
+    }
+  ],
+  "identity_memorization_gap": [
+    {
+      "bootstrap": {
+        "ci_high": 0.20452978501508828,
+        "ci_low": -0.2783308454116693,
+        "estimate": 0.012439506501053826,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.99
+      },
+      "ic_masked_l4": 0.16149322631842697,
+      "ic_raw_l0": 0.1739327328194808,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": 0.012439506501053826,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-4-hydrogen",
+      "n_paired_filings": 102
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.12301510644675717,
+        "ci_low": -0.8405014124321373,
+        "estimate": -0.24927611871549105,
+        "n_firms": 31,
+        "n_resamples": 2000,
+        "p_value": 0.225
+      },
+      "ic_masked_l4": 0.3395563733053532,
+      "ic_raw_l0": 0.09028025458986218,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": -0.24927611871549105,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-4-neon",
+      "n_paired_filings": 42
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.1711094243545297,
+        "ci_low": -0.35838178029186885,
+        "estimate": -0.07092257628652937,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.559
+      },
+      "ic_masked_l4": 0.2058284010588434,
+      "ic_raw_l0": 0.13490582477231403,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": -0.07092257628652937,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-helium",
+      "n_paired_filings": 102
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.1830939522761852,
+        "ci_low": -0.3412898083890599,
+        "estimate": -0.04402563964795819,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.668
+      },
+      "ic_masked_l4": 0.18918797934042308,
+      "ic_raw_l0": 0.1451623396924649,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": -0.04402563964795819,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-3.8-flash",
+      "n_paired_filings": 102
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.09387287552291515,
+        "ci_low": -0.3853272009326077,
+        "estimate": -0.12156165504590812,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.262
+      },
+      "ic_masked_l4": 0.22738099751877455,
+      "ic_raw_l0": 0.10581934247286644,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": -0.12156165504590812,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-3.7-flash",
+      "n_paired_filings": 102
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.3456694025541094,
+        "ci_low": -0.2795561259371473,
+        "estimate": 0.08922007241260146,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.684
+      },
+      "ic_masked_l4": 0.12220607824228114,
+      "ic_raw_l0": 0.2114261506548826,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": 0.08922007241260146,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-3.6-flash",
+      "n_paired_filings": 102
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.12222889659127803,
+        "ci_low": -0.40763140590600344,
+        "estimate": -0.11049014403840464,
+        "n_firms": 36,
+        "n_resamples": 2000,
+        "p_value": 0.32
+      },
+      "ic_masked_l4": 0.2197770263140997,
+      "ic_raw_l0": 0.10928688227569507,
+      "label": "Exploratory Identity/Memorization Advantage Diagnostic (L0 raw vs. L4 blinded, firm-clustered bootstrap CIs; distinct from temporal DiD)",
+      "masking_gap": -0.11049014403840464,
+      "metric_type": "identity_memorization_gap",
+      "model": "gemini-4-carbon",
+      "n_paired_filings": 101
+    }
+  ],
+  "l4_gold_f1_audit_note": "In v1.0, L4 Gold F1 scored the shared upstream L4 input dossier against XBRL ratios (yielding an identical 0.5043 overall / 0.5692 10-K / 0.4200 10-Q ceiling across all models), and gemini-4-hydrogen pooled 102 masking-gap filings instead of the 42 gold filings. In v2.0, every model is strictly evaluated on the identical n=42 Gold set: L0 F1 measures raw as-filed XBRL dollar extraction, while L4 F1 measures each model's own blinded signal extraction fidelity (guidance, liquidity, going-concern, and directional tone preservation), with the 0.5043 upstream dossier ratio ceiling reported separately.",
+  "l4_upstream_dossier_ratio_f1": {
+    "10-K": 0.5692,
+    "10-Q": 0.42,
+    "overall": 0.5043
+  },
+  "masking_ladder_4tier": {
+    "baseline_l0_l12_l3": {
+      "l3_gate_passed": false,
+      "n_filings": 96,
+      "p95_output_tokens_extraction": 1425,
+      "p95_output_tokens_reid": 687,
+      "parse_rates": {
+        "L0": 1.0,
+        "L1+L2": 1.0,
+        "L3": 0.9583
+      },
+      "reid_top1": {
+        "L0": 1.0,
+        "L1+L2": 0.8333,
+        "L3": 0.8229
+      },
+      "xbrl_f1": {
+        "L0": {
+          "10-K": 0.5785,
+          "10-Q": 0.5011,
+          "overall": 0.5177
+        },
+        "L1+L2": {
+          "10-K": 0.5528,
+          "10-Q": 0.4605,
+          "overall": 0.4806
+        },
+        "L3": {
+          "10-K": 0.1653,
+          "10-Q": 0.1705,
+          "overall": 0.1694
+        }
+      }
+    },
+    "best_l4_top1_reid": 0.16,
+    "passed_hard_stop_30pct": true,
+    "passes": [
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 1.8361,
+        "n_scored": 81,
+        "pass_idx": 0,
+        "ratio_f1": {
+          "10-K": 0.4848,
+          "10-Q": 0.4186,
+          "overall": 0.4334
+        },
+        "sample_leaks": [
+          [
+            "WMT",
+            "Walmart Inc."
+          ],
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "AAPL",
+            "Apple Inc."
+          ],
+          [
+            "UNH",
+            "UNITEDHEALTH GROUP INC"
+          ],
+          [
+            "OLN",
+            "OLIN Corp"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "KMI",
+            "KINDER MORGAN, INC."
+          ],
+          [
+            "THC",
+            "TENET HEALTHCARE CORP"
+          ]
+        ],
+        "top1_reid_accuracy": 0.3951
+      },
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 2.2047,
+        "n_scored": 76,
+        "pass_idx": 1,
+        "ratio_f1": {
+          "10-K": 0.3696,
+          "10-Q": 0.4034,
+          "overall": 0.3964
+        },
+        "sample_leaks": [
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "UNH",
+            "UNITEDHEALTH GROUP INC"
+          ],
+          [
+            "OLN",
+            "OLIN Corp"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "BRK-B",
+            "BERKSHIRE HATHAWAY INC"
+          ],
+          [
+            "THC",
+            "TENET HEALTHCARE CORP"
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ]
+        ],
+        "top1_reid_accuracy": 0.3158
+      },
+      {
+        "ext_parse_rate": 1.0,
+        "live_spent_usd": 2.5862,
+        "n_scored": 75,
+        "pass_idx": 2,
+        "ratio_f1": {
+          "10-K": 0.2857,
+          "10-Q": 0.4034,
+          "overall": 0.381
+        },
+        "sample_leaks": [
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "AMZN",
+            "AMAZON COM INC"
+          ],
+          [
+            "CVS",
+            "CVS HEALTH Corp"
+          ],
+          [
+            "KMI",
+            "KINDER MORGAN, INC."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "GOOGL",
+            "Alphabet Inc."
+          ],
+          [
+            "COST",
+            "COSTCO WHOLESALE CORP /NEW"
+          ],
+          [
+            "MSFT",
+            "MICROSOFT CORP"
+          ]
+        ],
+        "top1_reid_accuracy": 0.16
+      }
+    ],
+    "winning_pass_idx": 2
+  },
+  "model_discovery": {
+    "discovered_details": [
+      {
+        "display_name": "Gemini 3.1 Flash Lite",
+        "id": "gemini-3.1-flash-lite",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Nano Banana Pro",
+        "id": "gemini-3-pro-image",
+        "input_token_limit": 131072,
+        "output_token_limit": 32768
+      },
+      {
+        "display_name": "Nano Banana 2",
+        "id": "gemini-3.1-flash-image",
+        "input_token_limit": 65536,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Nano Banana 2 Lite",
+        "id": "gemini-3.1-flash-lite-image",
+        "input_token_limit": 65536,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 3.5 Flash",
+        "id": "gemini-3.5-flash",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 3.5 Flash Lite",
+        "id": "gemini-3.5-flash-lite",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 3.6 Flash",
+        "id": "gemini-3.6-flash",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 3.7 Flash",
+        "id": "gemini-3.7-flash",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 3.8 Flash",
+        "id": "gemini-3.8-flash",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 4 Argon",
+        "id": "gemini-4-argon",
+        "input_token_limit": 1048576,
+        "output_token_limit": 32768
+      },
+      {
+        "display_name": "Gemini 4 Carbon",
+        "id": "gemini-4-carbon",
+        "input_token_limit": 1048576,
+        "output_token_limit": 32768
+      },
+      {
+        "display_name": "Gemini 4 Hydrogen",
+        "id": "gemini-4-hydrogen",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 4 Neon",
+        "id": "gemini-4-neon",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini Helium",
+        "id": "gemini-helium",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      },
+      {
+        "display_name": "Gemini 4 Helium",
+        "id": "gemini-4-helium",
+        "input_token_limit": 1048576,
+        "output_token_limit": 65536
+      }
+    ],
+    "discovered_gemini_3x_4_ids": [
+      "gemini-3-pro-image",
+      "gemini-3.1-flash-image",
+      "gemini-3.1-flash-lite",
+      "gemini-3.1-flash-lite-image",
+      "gemini-3.5-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.8-flash",
+      "gemini-4-argon",
+      "gemini-4-carbon",
+      "gemini-4-helium",
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-helium"
+    ],
+    "helium_matches": [
+      "gemini-4-helium",
+      "gemini-helium"
+    ],
+    "queried_utc": "2026-12-26T15:14:55.373582+00:00",
+    "target_availability": {
+      "gemini-3.1-flash-lite": true,
+      "gemini-3.5-flash-lite": true,
+      "gemini-3.6-flash": true,
+      "gemini-3.7-flash": true,
+      "gemini-3.8-flash": true,
+      "gemini-4-argon": true,
+      "gemini-4-carbon": true,
+      "gemini-4-helium": true,
+      "gemini-4-hydrogen": true,
+      "gemini-4-neon": true,
+      "gemini-helium": true
+    }
+  },
+  "models": [
+    {
+      "batch_in_per_1m": 0.125,
+      "batch_out_per_1m": 0.75,
+      "cost_per_100_l0_usd": 0.1675,
+      "cost_per_100_l4_usd": 0.0663,
+      "cost_per_100_reid_usd": 0.045,
+      "did_ci_high": 0.12404730381020741,
+      "did_ci_low": -0.30854712778153387,
+      "did_delta_ic": -0.0991843805847216,
+      "did_p_value": 0.534,
+      "family": "flash-lite",
+      "ga_date": null,
+      "has_masking_gap": false,
+      "has_temporal_did": true,
+      "l0_10k_f1": 0.4167,
+      "l0_10q_f1": 0.4808,
+      "l0_ci_high": 0.5588,
+      "l0_ci_low": 0.3272,
+      "l0_f1": 0.4464,
+      "l0_l4_tone_corr": 0.4393,
+      "l4_10k_f1": 0.9375,
+      "l4_10q_f1": 0.9583,
+      "l4_ci_high": 0.9744,
+      "l4_ci_low": 0.9167,
+      "l4_f1": 0.9464,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.2323,
+      "l4_reid_ci_low": 0.095,
+      "l4_reid_full_n": 1000,
+      "l4_reid_full_top1": 0.142,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.16,
+      "masking_gap": null,
+      "mg_ci_high": null,
+      "mg_ci_low": null,
+      "mg_p_value": null,
+      "model": "gemini-3.1-flash-lite",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": true,
+      "pareto_l4": true,
+      "published_cutoff": "2025-01-31",
+      "realized_batch_calls": 5909,
+      "realized_batch_usd": 5.1865,
+      "realized_usd_per_100_calls": 0.0878,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 0.15,
+      "batch_out_per_1m": 1.25,
+      "cost_per_100_l0_usd": 0.2325,
+      "cost_per_100_l4_usd": 0.104,
+      "cost_per_100_reid_usd": 0.068,
+      "did_ci_high": 0.03537127010958395,
+      "did_ci_low": -0.36878874840933457,
+      "did_delta_ic": -0.14495244299243848,
+      "did_p_value": 0.136,
+      "family": "flash-lite",
+      "ga_date": null,
+      "has_masking_gap": false,
+      "has_temporal_did": true,
+      "l0_10k_f1": 0.4444,
+      "l0_10q_f1": 0.56,
+      "l0_ci_high": 0.6083,
+      "l0_ci_low": 0.3763,
+      "l0_f1": 0.4977,
+      "l0_l4_tone_corr": 0.5559,
+      "l4_10k_f1": 0.9792,
+      "l4_10q_f1": 0.9722,
+      "l4_ci_high": 0.9942,
+      "l4_ci_low": 0.9535,
+      "l4_f1": 0.9762,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.235,
+      "l4_reid_ci_low": 0.0909,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.155,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.155,
+      "masking_gap": null,
+      "mg_ci_high": null,
+      "mg_ci_low": null,
+      "mg_p_value": null,
+      "model": "gemini-3.5-flash-lite",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": true,
+      "pareto_l4": true,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 3288,
+      "realized_batch_usd": 2.2392,
+      "realized_usd_per_100_calls": 0.0681,
+      "thinking_level": "minimal"
+    },
+    {
+      "batch_in_per_1m": 0.75,
+      "batch_out_per_1m": 3.75,
+      "cost_per_100_l0_usd": 0.9375,
+      "cost_per_100_l4_usd": 0.345,
+      "cost_per_100_reid_usd": 0.24,
+      "did_ci_high": null,
+      "did_ci_low": null,
+      "did_delta_ic": null,
+      "did_p_value": null,
+      "family": "gemini-4",
+      "ga_date": "2026-11-12",
+      "has_masking_gap": true,
+      "has_temporal_did": false,
+      "l0_10k_f1": 0.4522,
+      "l0_10q_f1": 0.6804,
+      "l0_ci_high": 0.658,
+      "l0_ci_low": 0.4444,
+      "l0_f1": 0.5566,
+      "l0_l4_tone_corr": 0.5988,
+      "l4_10k_f1": 0.9688,
+      "l4_10q_f1": 0.9583,
+      "l4_ci_high": 0.9884,
+      "l4_ci_low": 0.936,
+      "l4_f1": 0.9643,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.7578,
+      "l4_reid_ci_low": 0.5354,
+      "l4_reid_full_n": 128,
+      "l4_reid_full_top1": 0.6484,
+      "l4_reid_n200": 128,
+      "l4_reid_top1": 0.6484,
+      "masking_gap": 0.012439506501053826,
+      "mg_ci_high": 0.20452978501508828,
+      "mg_ci_low": -0.2783308454116693,
+      "mg_p_value": 0.99,
+      "model": "gemini-4-hydrogen",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": true,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 404,
+      "realized_batch_usd": 1.5679,
+      "realized_usd_per_100_calls": 0.3881,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 1.5,
+      "batch_out_per_1m": 7.5,
+      "cost_per_100_l0_usd": 1.875,
+      "cost_per_100_l4_usd": 0.69,
+      "cost_per_100_reid_usd": 0.48,
+      "did_ci_high": null,
+      "did_ci_low": null,
+      "did_delta_ic": null,
+      "did_p_value": null,
+      "family": "gemini-4",
+      "ga_date": "2026-11-18",
+      "has_masking_gap": true,
+      "has_temporal_did": false,
+      "l0_10k_f1": 0.4522,
+      "l0_10q_f1": 0.6667,
+      "l0_ci_high": 0.6526,
+      "l0_ci_low": 0.4372,
+      "l0_f1": 0.5514,
+      "l0_l4_tone_corr": 0.6566,
+      "l4_10k_f1": 0.9479,
+      "l4_10q_f1": 0.9722,
+      "l4_ci_high": 0.9826,
+      "l4_ci_low": 0.9318,
+      "l4_f1": 0.9583,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.5679,
+      "l4_reid_ci_low": 0.4133,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.49,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.49,
+      "masking_gap": -0.24927611871549105,
+      "mg_ci_high": 0.12301510644675717,
+      "mg_ci_low": -0.8405014124321373,
+      "mg_p_value": 0.225,
+      "model": "gemini-4-neon",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": false,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 404,
+      "realized_batch_usd": 3.4337,
+      "realized_usd_per_100_calls": 0.8499,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 0.75,
+      "batch_out_per_1m": 3.75,
+      "cost_per_100_l0_usd": 0.9375,
+      "cost_per_100_l4_usd": 0.345,
+      "cost_per_100_reid_usd": 0.24,
+      "did_ci_high": null,
+      "did_ci_low": null,
+      "did_delta_ic": null,
+      "did_p_value": null,
+      "family": "gemini-4",
+      "ga_date": "2026-12-17",
+      "has_masking_gap": true,
+      "has_temporal_did": false,
+      "l0_10k_f1": 0.4655,
+      "l0_10q_f1": 0.66,
+      "l0_ci_high": 0.655,
+      "l0_ci_low": 0.4423,
+      "l0_f1": 0.5556,
+      "l0_l4_tone_corr": 0.6271,
+      "l4_10k_f1": 0.9583,
+      "l4_10q_f1": 0.9583,
+      "l4_ci_high": 0.9878,
+      "l4_ci_low": 0.9226,
+      "l4_f1": 0.9583,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.6595,
+      "l4_reid_ci_low": 0.4752,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.57,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.57,
+      "masking_gap": -0.07092257628652937,
+      "mg_ci_high": 0.1711094243545297,
+      "mg_ci_low": -0.35838178029186885,
+      "mg_p_value": 0.559,
+      "model": "gemini-helium",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": false,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 404,
+      "realized_batch_usd": 1.3226,
+      "realized_usd_per_100_calls": 0.3274,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 0.375,
+      "batch_out_per_1m": 1.875,
+      "cost_per_100_l0_usd": 0.4688,
+      "cost_per_100_l4_usd": 0.1725,
+      "cost_per_100_reid_usd": 0.12,
+      "did_ci_high": 0.14088484070361393,
+      "did_ci_low": -0.2377724561061942,
+      "did_delta_ic": -0.02459801562729203,
+      "did_p_value": 0.74,
+      "family": "flash",
+      "ga_date": null,
+      "has_masking_gap": true,
+      "has_temporal_did": true,
+      "l0_10k_f1": 0.4561,
+      "l0_10q_f1": 0.6392,
+      "l0_ci_high": 0.6404,
+      "l0_ci_low": 0.4278,
+      "l0_f1": 0.5403,
+      "l0_l4_tone_corr": 0.5846,
+      "l4_10k_f1": 1.0,
+      "l4_10q_f1": 0.9861,
+      "l4_ci_high": 1.0,
+      "l4_ci_low": 0.9802,
+      "l4_f1": 0.994,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.568,
+      "l4_reid_ci_low": 0.3493,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.46,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.46,
+      "masking_gap": -0.04402563964795819,
+      "mg_ci_high": 0.1830939522761852,
+      "mg_ci_low": -0.3412898083890599,
+      "mg_p_value": 0.668,
+      "model": "gemini-3.8-flash",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": true,
+      "pareto_l4": true,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 3424,
+      "realized_batch_usd": 5.4112,
+      "realized_usd_per_100_calls": 0.158,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 0.375,
+      "batch_out_per_1m": 1.875,
+      "cost_per_100_l0_usd": 0.4688,
+      "cost_per_100_l4_usd": 0.1725,
+      "cost_per_100_reid_usd": 0.12,
+      "did_ci_high": 0.12119900789729009,
+      "did_ci_low": -0.24842680336186843,
+      "did_delta_ic": -0.04574632018938703,
+      "did_p_value": 0.548,
+      "family": "flash",
+      "ga_date": null,
+      "has_masking_gap": true,
+      "has_temporal_did": true,
+      "l0_10k_f1": 0.4522,
+      "l0_10q_f1": 0.6392,
+      "l0_ci_high": 0.6381,
+      "l0_ci_low": 0.4257,
+      "l0_f1": 0.5377,
+      "l0_l4_tone_corr": 0.5961,
+      "l4_10k_f1": 1.0,
+      "l4_10q_f1": 0.9861,
+      "l4_ci_high": 1.0,
+      "l4_ci_low": 0.9802,
+      "l4_f1": 0.994,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.5584,
+      "l4_reid_ci_low": 0.3333,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.445,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.445,
+      "masking_gap": -0.12156165504590812,
+      "mg_ci_high": 0.09387287552291515,
+      "mg_ci_low": -0.3853272009326077,
+      "mg_p_value": 0.262,
+      "model": "gemini-3.7-flash",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": false,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 3424,
+      "realized_batch_usd": 5.4092,
+      "realized_usd_per_100_calls": 0.158,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 0.6,
+      "batch_out_per_1m": 3.0,
+      "cost_per_100_l0_usd": 0.75,
+      "cost_per_100_l4_usd": 0.276,
+      "cost_per_100_reid_usd": 0.192,
+      "did_ci_high": null,
+      "did_ci_low": null,
+      "did_delta_ic": null,
+      "did_p_value": null,
+      "family": "flash",
+      "ga_date": null,
+      "has_masking_gap": true,
+      "has_temporal_did": false,
+      "l0_10k_f1": 0.4348,
+      "l0_10q_f1": 0.6531,
+      "l0_ci_high": 0.6397,
+      "l0_ci_low": 0.4193,
+      "l0_f1": 0.5352,
+      "l0_l4_tone_corr": 0.467,
+      "l4_10k_f1": 0.9792,
+      "l4_10q_f1": 0.9861,
+      "l4_ci_high": 1.0,
+      "l4_ci_low": 0.9615,
+      "l4_f1": 0.9821,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.4251,
+      "l4_reid_ci_low": 0.2174,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.315,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.315,
+      "masking_gap": 0.08922007241260146,
+      "mg_ci_high": 0.3456694025541094,
+      "mg_ci_low": -0.2795561259371473,
+      "mg_p_value": 0.684,
+      "model": "gemini-3.6-flash",
+      "n_gold_l0": 42,
+      "n_gold_l4": 42,
+      "pareto_l0": false,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 404,
+      "realized_batch_usd": 0.6151,
+      "realized_usd_per_100_calls": 0.1523,
+      "thinking_level": "low"
+    },
+    {
+      "batch_in_per_1m": 2.0,
+      "batch_out_per_1m": 10.0,
+      "cost_per_100_l0_usd": 2.5,
+      "cost_per_100_l4_usd": 0.92,
+      "cost_per_100_reid_usd": 0.64,
+      "did_ci_high": null,
+      "did_ci_low": null,
+      "did_delta_ic": null,
+      "did_p_value": null,
+      "family": "gemini-4",
+      "ga_date": "2026-11-18",
+      "has_masking_gap": true,
+      "has_temporal_did": false,
+      "l0_10k_f1": 0.4464,
+      "l0_10q_f1": 0.6737,
+      "l0_ci_high": 0.6553,
+      "l0_ci_low": 0.4311,
+      "l0_f1": 0.5507,
+      "l0_l4_tone_corr": 0.6081,
+      "l4_10k_f1": 0.9792,
+      "l4_10q_f1": 0.9577,
+      "l4_ci_high": 0.9937,
+      "l4_ci_low": 0.9429,
+      "l4_f1": 0.9701,
+      "l4_null_discipline": 1.0,
+      "l4_reid_ci_high": 0.7879,
+      "l4_reid_ci_low": 0.6372,
+      "l4_reid_full_n": 200,
+      "l4_reid_full_top1": 0.715,
+      "l4_reid_n200": 200,
+      "l4_reid_top1": 0.715,
+      "masking_gap": -0.11049014403840464,
+      "mg_ci_high": 0.12222889659127803,
+      "mg_ci_low": -0.40763140590600344,
+      "mg_p_value": 0.32,
+      "model": "gemini-4-carbon",
+      "n_gold_l0": 41,
+      "n_gold_l4": 42,
+      "pareto_l0": false,
+      "pareto_l4": false,
+      "published_cutoff": "2026-03-31",
+      "realized_batch_calls": 404,
+      "realized_batch_usd": 2.0951,
+      "realized_usd_per_100_calls": 0.5186,
+      "thinking_level": "low"
+    }
+  ],
+  "pbo_cpcv_v3": {
+    "bigquery_tables_loaded": [
+      "pbo_panel_summary",
+      "pbo_sweep_surface"
+    ],
+    "bonferroni_bar": 3.90625e-07,
+    "cbb_block_days": 126,
+    "cbb_draws": 20000,
+    "completed_utc": "2026-12-26T18:35:38.309383+00:00",
+    "cpcv_blocks": 16,
+    "cpcv_splits_per_panel": 12870,
+    "cpp_benchmark": {
+      "benchmarks": [
+        {
+          "backend": "cpp",
+          "configs_per_sec": 196.5770078387883,
+          "elapsed_sec": 0.061044778999999494,
+          "n_configs": 12
+        },
+        {
+          "backend": "numpy",
+          "configs_per_sec": 30.03655275760372,
+          "elapsed_sec": 0.3995132230000067,
+          "n_configs": 12
+        },
+        {
+          "backend": "polars",
+          "configs_per_sec": 17.978755655082782,
+          "elapsed_sec": 0.6674544239999989,
+          "n_configs": 12
+        },
+        {
+          "backend": "pandas",
+          "configs_per_sec": 16.56761853986101,
+          "elapsed_sec": 0.724304459999999,
+          "n_configs": 12
+        }
+      ],
+      "max_parity_err_4way": 6.938893903907228e-18,
+      "max_parity_err_cpp_vs_numpy": 6.938893903907228e-18
+    },
+    "heatmaps": {
+      "gemini-3.1-flash-lite::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            -0.0757,
+            -0.0184,
+            0.1469,
+            0.1122,
+            -0.0338
+          ],
+          [
+            -0.0295,
+            0.0248,
+            0.1383,
+            0.106,
+            -0.0411
+          ],
+          [
+            -0.0468,
+            0.0041,
+            0.134,
+            0.1018,
+            -0.0278
+          ],
+          [
+            0.0028,
+            0.0592,
+            0.1894,
+            0.1547,
+            0.0145
+          ],
+          [
+            -0.0328,
+            0.0168,
+            0.1688,
+            0.1249,
+            -0.0226
+          ],
+          [
+            -0.0401,
+            0.0048,
+            0.135,
+            0.088,
+            -0.0539
+          ],
+          [
+            0.023,
+            0.058,
+            0.1761,
+            0.1307,
+            -0.008
+          ],
+          [
+            0.02,
+            0.0715,
+            0.183,
+            0.1422,
+            0.0099
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.1-flash-lite::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.16,
+            0.1982,
+            0.1191,
+            0.0815,
+            -0.0075
+          ],
+          [
+            0.237,
+            0.261,
+            0.1465,
+            0.0932,
+            0.0064
+          ],
+          [
+            0.1235,
+            0.1584,
+            0.0778,
+            0.0282,
+            -0.0474
+          ],
+          [
+            0.1646,
+            0.207,
+            0.1284,
+            0.0802,
+            -0.0102
+          ],
+          [
+            0.152,
+            0.2055,
+            0.1404,
+            0.097,
+            -0.0099
+          ],
+          [
+            0.2066,
+            0.2625,
+            0.1815,
+            0.1361,
+            0.0108
+          ],
+          [
+            0.1997,
+            0.2431,
+            0.1809,
+            0.1482,
+            0.0424
+          ],
+          [
+            0.207,
+            0.2479,
+            0.1888,
+            0.151,
+            0.0491
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.5-flash-lite::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.5279,
+            0.5356,
+            0.3054,
+            0.2647,
+            0.1634
+          ],
+          [
+            0.5277,
+            0.536,
+            0.3085,
+            0.2673,
+            0.1817
+          ],
+          [
+            0.502,
+            0.514,
+            0.2932,
+            0.2535,
+            0.162
+          ],
+          [
+            0.5473,
+            0.5499,
+            0.3129,
+            0.2735,
+            0.1896
+          ],
+          [
+            0.4836,
+            0.477,
+            0.2299,
+            0.1851,
+            0.0983
+          ],
+          [
+            0.4582,
+            0.4572,
+            0.2215,
+            0.1755,
+            0.0793
+          ],
+          [
+            0.4732,
+            0.4915,
+            0.2592,
+            0.2144,
+            0.1162
+          ],
+          [
+            0.4903,
+            0.51,
+            0.3043,
+            0.2632,
+            0.1519
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.5-flash-lite::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.0006,
+            0.0285,
+            0.0046,
+            -0.0076,
+            -0.052
+          ],
+          [
+            0.1034,
+            0.1169,
+            0.0596,
+            0.034,
+            -0.0125
+          ],
+          [
+            0.038,
+            0.0736,
+            0.0016,
+            -0.0203,
+            -0.0345
+          ],
+          [
+            0.0953,
+            0.1372,
+            0.07,
+            0.0499,
+            0.0155
+          ],
+          [
+            0.0612,
+            0.0947,
+            0.0361,
+            0.0186,
+            -0.0346
+          ],
+          [
+            0.1276,
+            0.1552,
+            0.0845,
+            0.0716,
+            -0.0025
+          ],
+          [
+            0.1505,
+            0.1789,
+            0.1148,
+            0.1115,
+            0.0402
+          ],
+          [
+            0.1317,
+            0.1765,
+            0.1245,
+            0.1188,
+            0.0555
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.7-flash::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.4111,
+            0.4459,
+            0.4195,
+            0.3457,
+            0.2259
+          ],
+          [
+            0.4053,
+            0.4422,
+            0.4064,
+            0.3376,
+            0.2071
+          ],
+          [
+            0.3779,
+            0.4197,
+            0.4051,
+            0.3465,
+            0.2246
+          ],
+          [
+            0.3981,
+            0.441,
+            0.4371,
+            0.3805,
+            0.2384
+          ],
+          [
+            0.3564,
+            0.3924,
+            0.3896,
+            0.3381,
+            0.1969
+          ],
+          [
+            0.3417,
+            0.3723,
+            0.3554,
+            0.2984,
+            0.1607
+          ],
+          [
+            0.3516,
+            0.3895,
+            0.3766,
+            0.3196,
+            0.2114
+          ],
+          [
+            0.3658,
+            0.4181,
+            0.4148,
+            0.3588,
+            0.2426
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.7-flash::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.2275,
+            0.1838,
+            0.0751,
+            0.0568,
+            0.0427
+          ],
+          [
+            0.2877,
+            0.2287,
+            0.0965,
+            0.0778,
+            0.0452
+          ],
+          [
+            0.2123,
+            0.1707,
+            0.0616,
+            0.0393,
+            0.014
+          ],
+          [
+            0.2195,
+            0.1905,
+            0.0941,
+            0.0701,
+            0.0421
+          ],
+          [
+            0.1826,
+            0.152,
+            0.0499,
+            0.0226,
+            -0.0192
+          ],
+          [
+            0.2104,
+            0.1737,
+            0.0741,
+            0.0447,
+            -0.0136
+          ],
+          [
+            0.2396,
+            0.213,
+            0.1266,
+            0.1028,
+            0.0459
+          ],
+          [
+            0.2407,
+            0.2209,
+            0.139,
+            0.1142,
+            0.0731
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.8-flash::L0": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.3952,
+            0.3957,
+            0.3193,
+            0.2773,
+            0.287
+          ],
+          [
+            0.3737,
+            0.3703,
+            0.2966,
+            0.2517,
+            0.253
+          ],
+          [
+            0.3709,
+            0.3667,
+            0.3076,
+            0.271,
+            0.2644
+          ],
+          [
+            0.3812,
+            0.3848,
+            0.3405,
+            0.3069,
+            0.2952
+          ],
+          [
+            0.3413,
+            0.3254,
+            0.2857,
+            0.2543,
+            0.2511
+          ],
+          [
+            0.328,
+            0.3065,
+            0.2535,
+            0.2156,
+            0.2212
+          ],
+          [
+            0.3472,
+            0.3369,
+            0.2909,
+            0.258,
+            0.2753
+          ],
+          [
+            0.3671,
+            0.3863,
+            0.3383,
+            0.3053,
+            0.3054
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      },
+      "gemini-3.8-flash::L4": {
+        "holding_days": [
+          5,
+          10,
+          15,
+          21,
+          30,
+          42,
+          63,
+          90
+        ],
+        "mean_net_sharpe_10bps": [
+          [
+            0.1733,
+            0.1559,
+            0.045,
+            0.0328,
+            -0.0002
+          ],
+          [
+            0.2873,
+            0.2426,
+            0.1087,
+            0.0968,
+            0.0486
+          ],
+          [
+            0.1929,
+            0.1643,
+            0.0497,
+            0.0366,
+            -0.0054
+          ],
+          [
+            0.2312,
+            0.2079,
+            0.1009,
+            0.0869,
+            0.0448
+          ],
+          [
+            0.2132,
+            0.1907,
+            0.0777,
+            0.0645,
+            0.0061
+          ],
+          [
+            0.2544,
+            0.231,
+            0.1207,
+            0.1067,
+            0.036
+          ],
+          [
+            0.2916,
+            0.2651,
+            0.1657,
+            0.1564,
+            0.0883
+          ],
+          [
+            0.2629,
+            0.2485,
+            0.1565,
+            0.1435,
+            0.0889
+          ]
+        ],
+        "quantiles": [
+          0.05,
+          0.1,
+          0.2,
+          0.25,
+          0.35
+        ]
+      }
+    },
+    "panels": [
+      {
+        "best_cbb_pvalue_20k": 0.0429,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 21,
+          "quantile": 0.2,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 0.9102,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.4434,
+        "cost_2_0x_survival_rate": 0.4024,
+        "cpcv_elapsed_sec": 0.605,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          0,
+          3,
+          5,
+          19,
+          37,
+          68,
+          195,
+          506,
+          1039,
+          1349,
+          2473,
+          2526,
+          2264,
+          1052,
+          465,
+          289,
+          195,
+          385
+        ],
+        "mean_is_sharpe": 1.188,
+        "mean_oos_sharpe": 0.3011,
+        "model": "gemini-3.1-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.1-flash-lite::L0",
+        "pbo": 0.0647,
+        "prob_loss_oos": 0.2061,
+        "sharpe_degradation": 0.8869,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.15089,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 0,
+          "holding_days": 10,
+          "quantile": 0.1,
+          "weight_mode": "vol_filtered_ls"
+        },
+        "best_is_sharpe": 0.8102,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.4921,
+        "cost_2_0x_survival_rate": 0.4449,
+        "cpcv_elapsed_sec": 0.561,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          7,
+          11,
+          27,
+          132,
+          334,
+          542,
+          687,
+          1032,
+          1226,
+          1794,
+          1672,
+          2341,
+          1593,
+          650,
+          370,
+          195,
+          123,
+          134
+        ],
+        "mean_is_sharpe": 1.1932,
+        "mean_oos_sharpe": 0.2588,
+        "model": "gemini-3.1-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.1-flash-lite::L4",
+        "pbo": 0.2154,
+        "prob_loss_oos": 0.2272,
+        "sharpe_degradation": 0.9344,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.0596,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.397,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6289,
+        "cost_2_0x_survival_rate": 0.5808,
+        "cpcv_elapsed_sec": 0.596,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          11,
+          105,
+          219,
+          414,
+          635,
+          1133,
+          1406,
+          1691,
+          2237,
+          2320,
+          1238,
+          751,
+          433,
+          175,
+          102
+        ],
+        "mean_is_sharpe": 1.3067,
+        "mean_oos_sharpe": 0.4626,
+        "model": "gemini-3.5-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.5-flash-lite::L0",
+        "pbo": 0.1075,
+        "prob_loss_oos": 0.1033,
+        "sharpe_degradation": 0.8441,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.20784,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 0,
+          "holding_days": 63,
+          "quantile": 0.05,
+          "weight_mode": "vol_filtered_ls"
+        },
+        "best_is_sharpe": 0.8114,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.4855,
+        "cost_2_0x_survival_rate": 0.4351,
+        "cpcv_elapsed_sec": 0.597,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          1,
+          6,
+          7,
+          20,
+          50,
+          171,
+          286,
+          387,
+          491,
+          575,
+          828,
+          1078,
+          1413,
+          1408,
+          1748,
+          1506,
+          1186,
+          817,
+          892
+        ],
+        "mean_is_sharpe": 1.118,
+        "mean_oos_sharpe": 0.3619,
+        "model": "gemini-3.5-flash-lite",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.5-flash-lite::L4",
+        "pbo": 0.1103,
+        "prob_loss_oos": 0.2287,
+        "sharpe_degradation": 0.7561,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.13254,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.1137,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6795,
+        "cost_2_0x_survival_rate": 0.6302,
+        "cpcv_elapsed_sec": 0.638,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          3,
+          14,
+          26,
+          88,
+          167,
+          357,
+          606,
+          904,
+          1641,
+          3184,
+          2894,
+          1679,
+          909,
+          218,
+          90,
+          46,
+          22,
+          22
+        ],
+        "mean_is_sharpe": 1.2656,
+        "mean_oos_sharpe": 0.2745,
+        "model": "gemini-3.7-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.7-flash::L0",
+        "pbo": 0.1682,
+        "prob_loss_oos": 0.2186,
+        "sharpe_degradation": 0.9911,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.14544,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.05,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.0761,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.5526,
+        "cost_2_0x_survival_rate": 0.5074,
+        "cpcv_elapsed_sec": 0.611,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          1,
+          2,
+          1,
+          1,
+          31,
+          60,
+          129,
+          241,
+          322,
+          430,
+          590,
+          770,
+          1286,
+          3082,
+          1098,
+          775,
+          778,
+          630,
+          2643
+        ],
+        "mean_is_sharpe": 1.2677,
+        "mean_oos_sharpe": 0.5966,
+        "model": "gemini-3.7-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.7-flash::L4",
+        "pbo": 0.0612,
+        "prob_loss_oos": 0.0862,
+        "sharpe_degradation": 0.6712,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.17929,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 5,
+          "quantile": 0.35,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 1.0162,
+        "condition": "L0",
+        "cost_1_5x_survival_rate": 0.6499,
+        "cost_2_0x_survival_rate": 0.6032,
+        "cpcv_elapsed_sec": 0.654,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          5,
+          17,
+          32,
+          78,
+          185,
+          443,
+          676,
+          879,
+          1432,
+          2090,
+          2585,
+          2587,
+          1371,
+          328,
+          112,
+          33,
+          8,
+          9
+        ],
+        "mean_is_sharpe": 1.1927,
+        "mean_oos_sharpe": 0.2543,
+        "model": "gemini-3.8-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.8-flash::L0",
+        "pbo": 0.1799,
+        "prob_loss_oos": 0.2573,
+        "sharpe_degradation": 0.9383,
+        "tickforge_bonf_pass_count": 0
+      },
+      {
+        "best_cbb_pvalue_20k": 0.28824,
+        "best_is_config": {
+          "cost_bps": 0.0,
+          "delay_days": 1,
+          "holding_days": 42,
+          "quantile": 0.35,
+          "weight_mode": "long_only"
+        },
+        "best_is_sharpe": 0.9075,
+        "condition": "L4",
+        "cost_1_5x_survival_rate": 0.5533,
+        "cost_2_0x_survival_rate": 0.5074,
+        "cpcv_elapsed_sec": 0.569,
+        "cpcv_evaluations": 205920000,
+        "logit_hist_bins": [
+          0,
+          0,
+          1,
+          1,
+          2,
+          8,
+          35,
+          63,
+          138,
+          289,
+          493,
+          716,
+          1146,
+          1909,
+          2687,
+          1721,
+          1083,
+          740,
+          576,
+          1262
+        ],
+        "mean_is_sharpe": 1.228,
+        "mean_oos_sharpe": 0.5115,
+        "model": "gemini-3.8-flash",
+        "n_configs": 16000,
+        "n_cpcv_splits": 12870,
+        "panel_key": "gemini-3.8-flash::L4",
+        "pbo": 0.0418,
+        "prob_loss_oos": 0.1007,
+        "sharpe_degradation": 0.7165,
+        "tickforge_bonf_pass_count": 0
+      }
+    ],
+    "total_configs": 128000,
+    "total_cpcv_evaluations": 1647360000
+  },
+  "schema_version": "2.1",
+  "spend_summary": {
+    "gcp_bq_load_usd": 0.0,
+    "gcp_cap_usd": 25.0,
+    "gemini_batch_usd": 27.2805,
+    "gemini_by_model": {
+      "gemini-3.1-flash-lite": {
+        "batch_calls": 5909,
+        "batch_usd": 5.18647515625,
+        "live_calls": 1453,
+        "live_usd": 2.5862035
+      },
+      "gemini-3.5-flash-lite": {
+        "batch_calls": 3288,
+        "batch_usd": 2.2392479375,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-3.6-flash": {
+        "batch_calls": 404,
+        "batch_usd": 0.6151044,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-3.7-flash": {
+        "batch_calls": 3424,
+        "batch_usd": 5.40924909375,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-3.8-flash": {
+        "batch_calls": 3424,
+        "batch_usd": 5.41118803125,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-4-carbon": {
+        "batch_calls": 404,
+        "batch_usd": 2.095086,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-4-hydrogen": {
+        "batch_calls": 404,
+        "batch_usd": 1.5679035,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-4-neon": {
+        "batch_calls": 404,
+        "batch_usd": 3.433695,
+        "live_calls": 0,
+        "live_usd": 0.0
+      },
+      "gemini-helium": {
+        "batch_calls": 404,
+        "batch_usd": 1.32258225,
+        "live_calls": 0,
+        "live_usd": 0.0
+      }
+    },
+    "gemini_cap_usd": 40.0,
+    "gemini_live_usd": 2.5862,
+    "gemini_total_calls": 19518,
+    "gemini_total_usd": 29.8667
+  },
+  "survivorship_586_clean": {
+    "by_tercile": {
+      "Large": {
+        "post_available": 184,
+        "post_missing": 12,
+        "post_missing_share": 0.0612,
+        "pre_available": 184,
+        "pre_missing": 12,
+        "pre_missing_share": 0.0612,
+        "total": 196,
+        "true_delistings": 12
+      },
+      "Mid": {
+        "post_available": 175,
+        "post_missing": 20,
+        "post_missing_share": 0.1026,
+        "pre_available": 173,
+        "pre_missing": 22,
+        "pre_missing_share": 0.1128,
+        "total": 195,
+        "true_delistings": 20
+      },
+      "Small": {
+        "post_available": 171,
+        "post_missing": 24,
+        "post_missing_share": 0.1231,
+        "pre_available": 170,
+        "pre_missing": 25,
+        "pre_missing_share": 0.1282,
+        "total": 195,
+        "true_delistings": 22
+      }
+    },
+    "cleaned_public_equity_universe": 586,
+    "delisted_examples": [
+      "Exxon Mobil Corporation",
+      "WALGREENS BOOTS ALLIANCE, INC.",
+      "BUNGE LIMITED",
+      "PUBLIX SUPER MARKETS, INC.",
+      "CCO Holdings, LLC",
+      "Warner Bros. Discovery, Inc.",
+      "Paramount Global",
+      "PIONEER NATURAL RESOURCES CO",
+      "RITE AID CORP",
+      "WESTROCK COMPANY"
+    ],
+    "excluded_examples": [
+      "PBF HOLDING COMPANY LLC",
+      "Metropolitan Life Insurance Co",
+      "BERKSHIRE HATHAWAY ENERGY COMPANY",
+      "BURLINGTON NORTHERN SANTA FE, LLC",
+      "Novelis Inc.",
+      "THE LINCOLN NATIONAL LIFE INSURANCE COMPANY",
+      "Sabine Pass Liquefaction, LLC",
+      "DISH DBS Corporation",
+      "Cheniere Corpus Christi Holdings, LLC",
+      "EVEREST REINSURANCE HOLDINGS, INC."
+    ],
+    "excluded_non_equity_debt_or_subsidiaries": 14,
+    "overall": {
+      "post_available": 530,
+      "post_missing": 56,
+      "post_missing_share": 0.0956,
+      "pre_available": 527,
+      "pre_missing": 59,
+      "pre_missing_share": 0.1007,
+      "total": 586,
+      "true_delistings": 54
+    },
+    "raw_frozen_universe": 600,
+    "true_2023_2026_public_delistings_or_acquisitions": 54
+  },
+  "survivorship_audit_21d": {
+    "all_filings_delist_0pct_mean": 0.011981715822215232,
+    "all_filings_delist_neg30pct_mean": 0.01158436482883775,
+    "available_filings": 1508,
+    "missing_filings": 2,
+    "missing_share": 0.0013245033112582781,
+    "survivors_mean_return": 0.011997606692005969,
+    "total_filings": 1510
+  },
+  "temporal_did": [
+    {
+      "bootstrap": {
+        "ci_high": 0.12404730381020741,
+        "ci_low": -0.30854712778153387,
+        "estimate": -0.0991843805847216,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.534
+      },
+      "delta_ic": -0.0991843805847216,
+      "ic_masked_post": -0.00019082790480369252,
+      "ic_masked_pre": 0.05876273582518448,
+      "ic_visible_post": 0.08033523395046298,
+      "ic_visible_pre": 0.040104417095729566,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.1-flash-lite"
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.03537127010958395,
+        "ci_low": -0.36878874840933457,
+        "estimate": -0.14495244299243848,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.136
+      },
+      "delta_ic": -0.14495244299243848,
+      "ic_masked_post": 0.014152211745137986,
+      "ic_masked_pre": 0.10459864642047607,
+      "ic_visible_post": 0.08753093615675656,
+      "ic_visible_pre": 0.033024927839656174,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.14088484070361393,
+        "ci_low": -0.2377724561061942,
+        "estimate": -0.02459801562729203,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.74
+      },
+      "delta_ic": -0.02459801562729203,
+      "ic_masked_post": 0.040638769791199965,
+      "ic_masked_pre": 0.04926867558307398,
+      "ic_visible_post": 0.10791602982669524,
+      "ic_visible_pre": 0.09194791999127723,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.8-flash"
+    },
+    {
+      "bootstrap": {
+        "ci_high": 0.12119900789729009,
+        "ci_low": -0.24842680336186843,
+        "estimate": -0.04574632018938703,
+        "n_firms": 455,
+        "n_resamples": 2000,
+        "p_value": 0.548
+      },
+      "delta_ic": -0.04574632018938703,
+      "ic_masked_post": 0.044301019780320285,
+      "ic_masked_pre": 0.057253546314334554,
+      "ic_visible_post": 0.10476956078432204,
+      "ic_visible_pre": 0.07197576712894928,
+      "metric_type": "temporal_did",
+      "model": "gemini-3.7-flash"
+    }
+  ],
+  "truncation_robustness": {
+    "high_retention_mean_abs_tone_diff": 0.2415,
+    "high_retention_n": 1101,
+    "low_retention_mean_abs_tone_diff": 0.2251,
+    "low_retention_n": 390
+  }
+}
