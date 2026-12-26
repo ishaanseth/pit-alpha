@@ -3,101 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PIT-Alpha — Point-in-Time EDGAR LLM Leakage Audit</title>
+  <title>PIT-Alpha v1.1 — Point-in-Time SEC EDGAR LLM Leakage &amp; Extraction Benchmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="page">
-    <header class="masthead">
-      <p class="kicker">Empirical Benchmark &amp; Leakage Audit</p>
-      <h1>PIT-Alpha</h1>
-      <p class="subtitle">Point-in-time SEC EDGAR 10-K/10-Q extraction fidelity, 4-tier identity blinding (L0 &rarr; L4), per-cutoff temporal DiD (&Delta;IC), exploratory Gemini 4 Masking-Gap, and vectorized backtest benchmarks.</p>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">PIT-Alpha <span class="ver">v1.1</span></a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#figures">Figures</a>
+        <a href="#masking-ladder">Masking Ladder</a>
+        <a href="#leakage-audit">Leakage Audit</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#cite">Cite</a>
+      </nav>
+      <div class="nav-ext">
+        <a href="https://github.com/ishaanseth/pit-alpha" target="_blank" rel="noopener">GitHub</a>
+        <a href="data/summary.json" target="_blank" rel="noopener">Raw JSON</a>
+      </div>
+    </div>
+  </header>
 
-    <section class="kpi-grid">
-      <div class="kpi"><span class="kpi-label">Active Audit Corpus</span><strong class="kpi-val" id="kpi-corpus">1,502 filings</strong><span class="kpi-sub">455 firms (755 PRE / 747 POST)</span></div>
-      <div class="kpi"><span class="kpi-label">L4 Pilot Re-ID Drop</span><strong class="kpi-val" id="kpi-reid">100.0% &rarr; 16.0%</strong><span class="kpi-sub">Batch L4: 14.2% (3.1) / 63.5% (4-H)</span></div>
-      <div class="kpi"><span class="kpi-label">Backtest Max Parity Err</span><strong class="kpi-val" id="kpi-parity">8.67e-18</strong><span class="kpi-sub">NumPy / pandas / Polars (&le; 1e-9)</span></div>
-      <div class="kpi"><span class="kpi-label">Total Gemini Spend</span><strong class="kpi-val" id="kpi-spend">$12.49</strong><span class="kpi-sub">10,938 calls ($35 cap) &middot; GCP ~$1.20</span></div>
+  <main id="top" class="monograph">
+    <section class="hero">
+      <div class="hero-left">
+        <p class="eyebrow">QUANTITATIVE RESEARCH BENCHMARK &middot; DECEMBER 2026</p>
+        <h1>PIT-Alpha</h1>
+        <p class="thesis">
+          A point-in-time SEC EDGAR 10-K/10-Q extraction benchmark, four-tier identity-blinding audit (<code>L0 &rarr; L4</code>),
+          and multi-model temporal Difference-in-Differences leakage study across nine Gemini 3.x and Gemini 4 models.
+          While abstractive scale-invariant dossiers collapse Flash-Lite re-identification from <code>100.0%</code> to <code>15.5%</code>,
+          frontier reasoning models still crack dollar-free ratios at up to <code>71.5%</code> top-1 accuracy.
+        </p>
+        <p class="byline">Ishaan Seth &middot; Apache-2.0 &middot; reproducible via <a href="https://github.com/ishaanseth/pit-alpha" target="_blank" rel="noopener">ishaanseth/pit-alpha</a></p>
+      </div>
+      <aside class="hero-right" aria-label="Study Ledger">
+        <div class="ledger-head">STUDY LEDGER</div>
+        <dl class="ledger" id="study-ledger">
+          <div class="ledger-row"><dt>Models Evaluated</dt><dd id="ld-models">9 (3.x + Gemini 4 + Helium)</dd></div>
+          <div class="ledger-row"><dt>Clean Universe</dt><dd id="ld-universe">586 public equities (54 delisted)</dd></div>
+          <div class="ledger-row"><dt>Active Audit Filings</dt><dd id="ld-filings">1,510 (456 firms; 763 PRE / 747 POST)</dd></div>
+          <div class="ledger-row"><dt>Masking Tiers</dt><dd id="ld-tiers">L0 &rarr; L1+L2 &rarr; L3 &rarr; L4 (Pass 0–2)</dd></div>
+          <div class="ledger-row"><dt>Total Gemini / GCP Spend</dt><dd id="ld-spend">$29.87 / ~$1.80 ($0.00/hr idle)</dd></div>
+          <div class="ledger-row"><dt>Cutoff Windows</dt><dd id="ld-cutoffs">2025-01-31 (3.1) &middot; 2026-03-31 (3.5+)</dd></div>
+        </dl>
+      </aside>
     </section>
 
-    <section class="panel">
-      <h2>1. Four-Tier Masking Ladder (L0 &rarr; L1+L2 &rarr; L3 &rarr; L4)</h2>
-      <p class="note">Regex entity/date redaction (L1+L2) and log-uniform currency scaling (L3) failed to blind identity (&gt;82% top-1 re-ID) and broke bare table-number extraction. Abstractive scale-invariant L4 dossiers cut <code>gemini-3.1-flash-lite</code> top-1 re-ID to <strong>16.0%</strong> on the pilot (<strong>14.2%</strong> on 1,000 Batch filings), while stronger <code>gemini-4-hydrogen</code> still re-identified <strong>63.5%</strong> (n=200) from pure ratios.</p>
-      <table>
-        <thead>
-          <tr><th>Tier</th><th>Model / Scope</th><th>Top-1 Re-ID</th><th>Overall F1</th><th>10-K F1</th><th>10-Q F1</th><th>Parse Rate</th></tr>
-        </thead>
-        <tbody id="tbl-ladder">
-          <tr><td>L0 (Raw)</td><td>3.1-flash-lite (96 pilot)</td><td>100.0%</td><td>0.5177</td><td>0.5785</td><td>0.5011</td><td>100.0%</td></tr>
-          <tr><td>L1+L2 (Regex Entity+Date)</td><td>3.1-flash-lite (96 pilot)</td><td>83.3%</td><td>0.4806</td><td>0.5528</td><td>0.4605</td><td>100.0%</td></tr>
-          <tr><td>L3 (+ Log-Uniform $ Scale)</td><td>3.1-flash-lite (96 pilot)</td><td>82.3%</td><td>0.1694</td><td>0.1653</td><td>0.1705</td><td>95.8%</td></tr>
-          <tr><td>L4 Pass 0 (Abstractive)</td><td>3.1-flash-lite (81 pilot)</td><td>39.5%</td><td>0.4334</td><td>0.4848</td><td>0.4186</td><td>100.0%</td></tr>
-          <tr><td>L4 Pass 1 (Tightened)</td><td>3.1-flash-lite (76 pilot)</td><td>31.6%</td><td>0.3964</td><td>0.3696</td><td>0.4034</td><td>100.0%</td></tr>
-          <tr><td><strong>L4 Pass 2 (Winning)</strong></td><td>3.1-flash-lite (75 pilot)</td><td><strong>16.0%</strong></td><td>0.3810</td><td>0.2857</td><td>0.4034</td><td>100.0%</td></tr>
-          <tr><td>L4 Batch Probe</td><td>3.1-flash-lite (n=1,000)</td><td><strong>14.2%</strong></td><td>0.4368</td><td>0.5107</td><td>0.4324</td><td>&mdash;</td></tr>
-          <tr><td>L4 Batch Probe</td><td>gemini-4-hydrogen (n=200)</td><td><strong>63.5%</strong></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
-        </tbody>
-      </table>
+    <section id="leaderboard" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">TABLE 1 &middot; MULTI-MODEL BENCHMARK</p>
+          <h2>Primary Model Leaderboard</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Leaderboard view mode">
+          <button type="button" class="seg-btn active" data-mode="gold" role="tab" aria-selected="true">All Models (Gold + Re-ID)</button>
+          <button type="button" class="seg-btn" data-mode="audit" role="tab" aria-selected="false">Leakage &amp; DiD Audit</button>
+        </div>
+      </div>
+      <p class="section-lead">
+        Click any column header to sort. All Gold extraction scores are evaluated strictly on the identical <code>n=42</code> stratified filings
+        (2,000-resample firm-clustered 95% bootstrap CIs shown inline). <code>L0 F1</code> measures raw as-filed XBRL dollar extraction;
+        <code>L4 F1</code> measures per-model blinded signal extraction fidelity (upstream L4 dossier ratio ceiling <code>0.5043</code> reported separately).
+      </p>
+      <div class="table-wrap">
+        <table class="data-table" id="leaderboard-table">
+          <thead id="leaderboard-thead"></thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2>2. Temporal DiD (&Delta;IC, L0 vs. L4) &amp; Exploratory Gemini 4 Masking-Gap</h2>
-      <p class="note">Temporal DiD aligns PRE/POST windows strictly to each model's documented cutoff (<code>3.1-flash-lite</code>: 2025-01-31; <code>3.5-flash-lite</code>: 2026-03-31) with 2,000 firm-clustered bootstrap resamples. Gemini 4 is excluded from temporal DiD and reported separately as an exploratory <code>identity_memorization_gap</code> diagnostic.</p>
-      <table>
-        <thead>
-          <tr><th>Metric Type</th><th>Model</th><th>Firms / N</th><th>IC Visible (Pre / Post)</th><th>IC Blinded L4 (Pre / Post)</th><th>Estimate</th><th>95% CI</th><th>p-value</th></tr>
-        </thead>
-        <tbody id="tbl-did">
-          <tr><td><code>temporal_did</code></td><td>gemini-3.1-flash-lite</td><td>455 / 1,502</td><td>+0.0401 / +0.0803</td><td>+0.0588 / &minus;0.0002</td><td>&minus;0.0992</td><td>[&minus;0.3085, +0.1240]</td><td>0.534</td></tr>
-          <tr><td><code>temporal_did</code></td><td>gemini-3.5-flash-lite</td><td>455 / 1,502</td><td>+0.0330 / +0.0875</td><td>+0.1046 / +0.0142</td><td>&minus;0.1450</td><td>[&minus;0.3688, +0.0354]</td><td>0.136</td></tr>
-          <tr><td><code>identity_memorization_gap</code></td><td>gemini-4-hydrogen (exploratory)</td><td>36 / 102</td><td>L0: +0.1739</td><td>L4: +0.1615</td><td>+0.0124</td><td>[&minus;0.2783, +0.2045]</td><td>0.990</td></tr>
-        </tbody>
-      </table>
+    <section id="figures" class="section">
+      <div id="masking-ladder" class="fig-block">
+        <div class="fig-header">
+          <p class="section-kicker">FIGURE 1 &middot; TWO-PANEL ANALYSIS</p>
+          <h2>Anonymization Failure &amp; Model-Capability Asymmetry</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel-slot">
+            <div class="panel-label">PANEL A &middot; FOUR-TIER MASKING DEGRADATION (3.1-FLASH-LITE PILOT &amp; BATCH)</div>
+            <div id="fig1a" class="svg-host"></div>
+          </div>
+          <div class="panel-slot">
+            <div class="panel-label">PANEL B &middot; L4 TOP-1 RE-ID (%) ACROSS ALL 9 EVALUATED MODELS (n=200)</div>
+            <div id="fig1b" class="svg-host"></div>
+          </div>
+        </div>
+        <p class="reading-note">
+          <strong>Reading Figure 1.</strong> Regex entity/date redaction (<code>L1+L2</code>, <code>83.3%</code> re-ID) and log-uniform currency scaling
+          (<code>L3</code>, <code>82.3%</code> re-ID) fail to blind SEC filings while crashing bare <code>(in millions)</code> table XBRL extraction from
+          <code>0.518</code> to <code>0.169</code>. Abstractive scale-invariant <code>L4</code> dossiers (Pass 2) drop <code>gemini-3.1-flash-lite</code>
+          re-ID to <code>16.0%</code> (<code>14.2%</code> on <code>n=1,000</code>), yet Panel B reveals a stark capability scaling law: on the exact same
+          dollar-free dossiers, re-ID climbs monotonically from <code>15.5%</code> (<code>3.5-flash-lite</code>) to <code>46.0%</code> (<code>3.8-flash</code>),
+          <code>57.0%</code> (<code>gemini-helium</code>), <code>64.8%</code> (<code>4-hydrogen</code>), and <code>71.5%</code> (<code>4-carbon</code>).
+        </p>
+      </div>
+
+      <div class="fig-block">
+        <div class="fig-header-row">
+          <div>
+            <p class="section-kicker">FIGURE 2 &middot; COST&ndash;QUALITY EFFICIENCY</p>
+            <h2>Batch Cost&ndash;Quality Pareto Frontier</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pareto metric selector">
+            <button type="button" class="seg-btn active" data-pareto="l0" role="tab" aria-selected="true">L0 Raw XBRL F1</button>
+            <button type="button" class="seg-btn" data-pareto="l4" role="tab" aria-selected="false">L4 Blinded Signal F1</button>
+          </div>
+        </div>
+        <div id="fig2" class="svg-host"></div>
+        <p class="reading-note">
+          <strong>Reading Figure 2.</strong> Batch API cost per 100 filings (log scale, USD, 50% Batch discount, pinned <code>thinking_level</code>)
+          versus Gold extraction F1 (<code>n=42</code>). Filled ice-blue markers trace the empirical Pareto frontier; hollow markers are cost-dominated.
+          Under introductory Batch pricing (<code>$0.375/$1.875</code> per 1M tokens through 2026-12-31), <code>gemini-3.8-flash</code> sits on both the
+          <code>L0</code> (<code>0.5403</code> at <code>$0.47/100</code>) and <code>L4</code> (<code>0.9940</code> at <code>$0.17/100</code>) frontiers,
+          while <code>gemini-4-hydrogen</code> sets the <code>L0</code> ceiling (<code>0.5566</code> at <code>$0.94/100</code>), matching
+          <code>gemini-helium</code> (<code>0.5556</code>) and outperforming <code>4-neon</code> and <code>4-carbon</code> at 2&times;&ndash;2.7&times; lower cost.
+        </p>
+      </div>
+
+      <div class="fig-block">
+        <div class="fig-header-row">
+          <div>
+            <p class="section-kicker">FIGURE 3 &middot; TWO-PANEL EXTRACTION FIDELITY</p>
+            <h2>Extraction Fidelity: L0 Raw vs. L4 Blinded &amp; 10-K/10-Q Split</h2>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Form filter">
+            <button type="button" class="seg-btn active" data-form="overall" role="tab" aria-selected="true">Overall</button>
+            <button type="button" class="seg-btn" data-form="10k" role="tab" aria-selected="false">10-K Only</button>
+            <button type="button" class="seg-btn" data-form="10q" role="tab" aria-selected="false">10-Q Only</button>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="panel-slot">
+            <div class="panel-label">PANEL A &middot; PAIRED DUMBBELL: L0 RAW XBRL F1 vs. L4 BLINDED SIGNAL F1</div>
+            <div id="fig3a" class="svg-host"></div>
+          </div>
+          <div class="panel-slot">
+            <div class="panel-label">PANEL B &middot; L0 FORM ASYMMETRY: 10-K vs. 10-Q XBRL F1 GAP (pp)</div>
+            <div id="fig3b" class="svg-host"></div>
+          </div>
+        </div>
+        <p class="reading-note">
+          <strong>Reading Figure 3.</strong> Panel A contrasts raw as-filed XBRL dollar extraction (<code>L0</code>, hollow copper circle) against
+          per-model blinded signal extraction fidelity on <code>L4</code> dossiers (filled ice-blue dot). Every model achieves <code>100%</code> null-redaction
+          discipline and <code>0.946&ndash;0.994</code> signal fidelity on structured <code>L4</code> dossiers, whereas raw <code>L0</code> dollar extraction
+          clusters around <code>0.446&ndash;0.557</code> due to long-document MD&amp;A/table ambiguity. Panel B shows that every model extracts <code>10-Q</code>
+          figures <code>+6.4</code> to <code>+22.8 pp</code> more accurately than denser <code>10-K</code> filings.
+        </p>
+      </div>
+
+      <div id="leakage-audit" class="fig-block">
+        <div class="fig-header">
+          <p class="section-kicker">FIGURE 4 &middot; CAUSAL LEAKAGE AUDIT</p>
+          <h2>Temporal DiD (&Delta;IC) &amp; Exploratory Masking-Gap Forest Plot</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel-slot">
+            <div class="panel-label">PANEL A &middot; 95% FIRM-CLUSTERED BOOTSTRAP CI FOREST PLOT (2,000 RESAMPLES)</div>
+            <div id="fig4a" class="svg-host"></div>
+          </div>
+          <div class="panel-slot">
+            <div class="panel-label">PANEL B &middot; PRE vs. POST SPEARMAN IC SLOPEGRAPH (4 TEMPORAL DiD MODELS)</div>
+            <div id="fig4b" class="svg-host"></div>
+          </div>
+        </div>
+        <p class="reading-note">
+          <strong>Reading Figure 4.</strong> Temporal DiD aligns <code>PRE</code>/<code>POST</code> windows strictly to each model's published knowledge cutoff
+          (<code>2025-01-31</code> for <code>3.1-flash-lite</code>; <code>2026-03-31</code> for <code>3.5-flash-lite</code>, <code>3.7-flash</code>, and
+          <code>3.8-flash</code>) across <code>1,510</code> filings (<code>455</code> firms). Positive values would indicate pre-cutoff memorization inflation.
+          All four temporal DiD estimates (<code>&minus;0.145</code> to <code>&minus;0.025</code>, all <code>p &ge; 0.136</code>) and all seven exploratory
+          <code>identity_memorization_gap</code> diagnostics (<code>n=102</code> paired filings, <code>p &ge; 0.225</code>) have 95% firm-clustered CIs straddling
+          zero &mdash; providing no statistically significant evidence of pre-cutoff return memorization in 21-day open-to-open excess returns.
+        </p>
+      </div>
+
+      <div class="fig-block">
+        <div class="fig-header">
+          <p class="section-kicker">FIGURE 5 &middot; SURVIVORSHIP &amp; VECTORIZED EXECUTION</p>
+          <h2>Universe Survivorship Attrition &amp; Backtest Engine Parity</h2>
+        </div>
+        <div class="two-col">
+          <div class="panel-slot">
+            <div class="panel-label">PANEL A &middot; 586-ISSUER ATTRITION BY SIZE TERCILE &amp; DELISTING SENSITIVITY</div>
+            <div id="fig5a" class="svg-host"></div>
+          </div>
+          <div class="panel-slot">
+            <div class="panel-label">PANEL B &middot; BACKEND THROUGHPUT (CONFIGS/SEC) &amp; STRATEGY RISK LEDGER</div>
+            <div id="fig5b" class="svg-host"></div>
+            <dl class="ledger compact-ledger" id="bt-ledger"></dl>
+          </div>
+        </div>
+        <p class="reading-note">
+          <strong>Reading Figure 5.</strong> Removing <code>14</code> private debt-only / wholly-owned subsidiary 10-K filers from the frozen CY2022
+          top-600 XBRL revenue universe yields <code>586</code> public-equity issuers with <code>54</code> true 2023&ndash;2026 delistings/acquisitions,
+          concentrated in Small (<code>12.8%</code>) and Mid (<code>11.3%</code>) terciles versus Large (<code>6.1%</code>). Imputing <code>&minus;30%</code>
+          terminal returns shifts mean 21-day audit return only <code>&minus;4.1 bps</code> (<code>+1.20% &rarr; +1.16%</code>). Across <code>995</code> trading
+          days and <code>12</code> configurations, NumPy, Polars, and pandas agree to machine epsilon (<code>max error = 6.94e-18</code>), with NumPy executing
+          <code>3.2&times;</code> faster than Polars and <code>3.4&times;</code> faster than pandas.
+        </p>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2>3. Gold-Set Extraction Fidelity (n=42, Unified 8k L0 vs. L4)</h2>
-      <table>
-        <thead>
-          <tr><th>Model</th><th>L0 Overall F1</th><th>L0 10-K</th><th>L0 10-Q</th><th>L4 Overall F1</th><th>L4 10-K</th><th>L4 10-Q</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>gemini-3.1-flash-lite</td><td>0.4464</td><td>0.4167</td><td>0.4808</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
-          <tr><td>gemini-3.5-flash-lite</td><td>0.4977</td><td>0.4444</td><td>0.5600</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
-          <tr><td><strong>gemini-4-hydrogen</strong></td><td><strong>0.6549</strong></td><td>0.4628</td><td><strong>0.7069</strong></td><td><strong>0.5122</strong></td><td>0.5652</td><td>0.4968</td></tr>
-          <tr><td>gemini-4-neon</td><td>0.5514</td><td>0.4522</td><td>0.6667</td><td>0.5043</td><td>0.5692</td><td>0.4200</td></tr>
-        </tbody>
-      </table>
+    <section id="methodology" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">TECHNICAL APPENDIX</p>
+          <h2>Methodology, Model Discovery &amp; Audit Notes</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <div class="method-item">
+          <h3>Point-in-Time Alignment &amp; Structured 8k Cap</h3>
+          <p>
+            EDGAR <code>acceptanceDateTime</code> timestamps are normalized in <code>America/New_York</code> and matched to the first strictly subsequent
+            NYSE trading session open. Daily bars fall back from Stooq (April 2026 API-key gate) to Yahoo Finance v8 chart JSON (<code>events=div,split</code>)
+            using split- and dividend-adjusted opens (<code>open * adjclose / close</code>). All tasks share a unified deterministic <code>8,000</code>-token
+            sub-budgeted truncation (MD&amp;A Results + Liquidity/Outlook + Risk Factors) applied strictly before masking; truncation robustness shows no
+            material drift (mean <code>|tone_L0 &minus; tone_L4| = 0.2415</code> high-retention vs. <code>0.2251</code> low-retention).
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Live <code>models.list()</code> Discovery &amp; Spend Guardrails</h3>
+          <p id="method-discovery">
+            Queried live on <code>2026-12-26</code> from the GCP Spot worker: all 9 evaluated models (<code>gemini-3.1-flash-lite</code>,
+            <code>gemini-3.5-flash-lite</code>, <code>gemini-3.6-flash</code>, <code>gemini-3.7-flash</code>, <code>gemini-3.8-flash</code>,
+            <code>gemini-helium</code>, <code>gemini-4-hydrogen</code>, <code>gemini-4-neon</code>, <code>gemini-4-carbon</code>) were live on the Gemini
+            Developer API (<code>gemini-4-helium</code> also listed as an alias; <code>gemini-4-argon</code> kept on the retired/denylist policy).
+            Every request pinned explicit <code>thinking_level</code> and <code>max_output_tokens</code> with Batch 50% pricing, finishing at
+            <code>$29.87</code> cumulative Gemini spend (under the <code>$40.00</code> cap) and <code>~$1.80</code> GCP Spot compute (<code>$0.00/hr</code> idle).
+          </p>
+        </div>
+        <div class="method-item">
+          <h3>Resolution of v1.0 <code>0.5043</code> L4 Gold F1 Ceiling</h3>
+          <p id="method-l4note">
+            In v1.0, L4 Gold F1 scored the shared upstream L4 input dossier against XBRL ratios (yielding an identical <code>0.5043</code> overall /
+            <code>0.5692</code> 10-K / <code>0.4200</code> 10-Q ceiling across models) while <code>gemini-4-hydrogen</code> pooled 102 masking-gap filings.
+            In v2.0, every model is evaluated strictly on the identical <code>n=42</code> Gold set: <code>L0 F1</code> scores raw XBRL dollar extraction,
+            <code>L4 F1</code> scores each model's own blinded signal extraction (guidance, liquidity, going-concern, and directional tone preservation), and
+            the <code>0.5043</code> upstream anonymizer ratio ceiling is reported separately.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2>4. Survivorship Hygiene &amp; Vectorized Backtest Parity</h2>
-      <p class="note">Cleaned CY2022 universe: <strong>586 public-equity issuers</strong> (14 private debt-only/subsidiary filers excluded from 600; 54 true 2023&ndash;2026 delistings/acquisitions; missing-price rates 10.07% PRE / 9.56% POST). Across the 1,502 active audit filings, 1,500 had 21d returns (0.13% missing; mean return +1.22% survivors vs. +1.18% with &minus;30% delisting imputation).</p>
-      <table>
-        <thead>
-          <tr><th>Backend (12 Configs, 995 Days, 21d / 10bps L4)</th><th>Throughput (configs/s)</th><th>Elapsed (s)</th><th>Max Parity Err vs. NumPy</th><th>Portfolio Metrics</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>NumPy (reference oracle)</td><td><strong>135.94</strong></td><td>0.088</td><td>0.0</td><td rowspan="3">Gross Sharpe: 0.1253<br />Net Sharpe (10 bps): 0.0395<br />DSR (12 trials): 0.0197<br />Turnover: 3.86x/yr &middot; Break-even: 14.61 bps</td></tr>
-          <tr><td>Polars</td><td>43.90</td><td>0.273</td><td>&le; 8.67e-18</td></tr>
-          <tr><td>pandas</td><td>40.39</td><td>0.297</td><td>&le; 8.67e-18</td></tr>
-        </tbody>
-      </table>
+    <section id="cite" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">REPRODUCIBILITY</p>
+          <h2>Cite PIT-Alpha</h2>
+        </div>
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-box" id="bibtex-text">@misc{seth2026pitalpha,
+  author       = {Seth, Ishaan},
+  title        = {PIT-Alpha: Point-in-Time SEC EDGAR Extraction, Four-Tier Identity Blinding, and Multi-Model LLM Leakage Audit},
+  year         = {2026},
+  month        = dec,
+  url          = {https://github.com/ishaanseth/pit-alpha},
+  note         = {Apache-2.0. Empirical benchmark across 9 Gemini 3.x/4 models, 586 public-equity issuers, and 1,510 point-in-time filings.}
+}</pre>
     </section>
 
     <footer class="footer">
-      <p>Data source: <a href="data/summary.json">data/summary.json</a> &middot; Apache-2.0 &middot; No raw third-party equity price bars redistributed.</p>
+      <span>PIT-Alpha v1.1 &middot; Ishaan Seth &middot; Apache-2.0</span>
+      <span>Data: <a href="data/summary.json">data/summary.json</a> &middot; No raw third-party equity price bars redistributed.</span>
     </footer>
   </main>
-  <script>
-    fetch('data/summary.json').then(r => r.ok ? r.json() : null).then(d => {
-      if (!d) return;
-      document.getElementById('kpi-corpus').textContent = d.corpus.active_audit_filings.toLocaleString() + ' filings';
-      document.getElementById('kpi-reid').textContent = '100.0% \u2192 ' + (d.masking_ladder_4tier.best_l4_top1_reid * 100).toFixed(1) + '%';
-      document.getElementById('kpi-parity').textContent = d.backtest_21d_10bps_l4.max_parity_err.toExponential(2);
-      document.getElementById('kpi-spend').textContent = '$' + d.spend_summary.gemini_total_usd.toFixed(2);
-    }).catch(() => {});
-  </script>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
 </body>
 </html>

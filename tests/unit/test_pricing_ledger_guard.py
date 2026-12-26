@@ -25,6 +25,24 @@ def test_dated_pricing_and_thinking_rate() -> None:
     assert h_rates.input_per_million == pytest.approx(0.75)
     assert h_rates.output_per_million == pytest.approx(3.75)
 
+    # Dated pricing window for gemini-3.8-flash (intro through 2026-12-31, standard 2027-01-01)
+    f38_intro = resolve_effective_rates(
+        pricing,
+        "gemini-3.8-flash",
+        "batch",
+        at_utc=datetime(2026, 12, 26, 0, 0, tzinfo=UTC),
+    )
+    assert f38_intro.input_per_million == pytest.approx(0.375)
+    assert f38_intro.output_per_million == pytest.approx(1.875)
+    f38_std = resolve_effective_rates(
+        pricing,
+        "gemini-3.8-flash",
+        "batch",
+        at_utc=datetime(2027, 1, 2, 0, 0, tzinfo=UTC),
+    )
+    assert f38_std.input_per_million == pytest.approx(0.75)
+    assert f38_std.output_per_million == pytest.approx(3.75)
+
     # R9: thinking tokens billed at full output rate
     cost = compute_cost_usd(
         pricing,
@@ -86,7 +104,7 @@ def test_budget_guard_deadlines_caps_and_ladder_pilot(tmp_path: Path) -> None:
             at_utc=datetime(2026, 12, 20, 0, 0, tzinfo=UTC),
         )
 
-    # R7: Hard $35.00 cap & gemini-4-carbon $3.00 headroom check
+    # R7: Hard $40.00 cap & gemini-4-carbon $2.00 headroom check
     ledger.record_call(
         model="gemini-3.1-flash-lite",
         mode="batch",
@@ -95,7 +113,7 @@ def test_budget_guard_deadlines_caps_and_ladder_pilot(tmp_path: Path) -> None:
         cached_tokens=0,
         candidates_tokens=100_000,
         thoughts_tokens=0,
-        cost_usd=32.50,
+        cost_usd=38.50,
     )
     with pytest.raises(BudgetGuardError, match="headroom"):
         guard.validate_request(
@@ -103,15 +121,15 @@ def test_budget_guard_deadlines_caps_and_ladder_pilot(tmp_path: Path) -> None:
             mode="batch",
             purpose="gold",
             estimated_cost_usd=0.98,
-            at_utc=datetime(2026, 12, 20, 0, 0, tzinfo=UTC),
+            at_utc=datetime(2026, 12, 26, 0, 0, tzinfo=UTC),
         )
     with pytest.raises(BudgetGuardError, match="exceeds PIT-Alpha hard cap"):
         guard.validate_request(
             model="gemini-3.1-flash-lite",
             mode="batch",
             purpose="bulk",
-            estimated_cost_usd=2.60,
-            at_utc=datetime(2026, 12, 20, 0, 0, tzinfo=UTC),
+            estimated_cost_usd=1.60,
+            at_utc=datetime(2026, 12, 26, 0, 0, tzinfo=UTC),
         )
 
 

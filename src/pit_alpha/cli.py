@@ -167,5 +167,13 @@ def worker_run() -> None:
     run_remote_worker()
 
 
+@app.command("worker-expand")
+def worker_expand() -> None:
+    """Run Part 1 multi-model discovery, Batch expansion, and v2.0 stats on GCP Spot VM."""
+    from pit_alpha.worker_expand import run_remote_expansion
+
+    run_remote_expansion()
+
+
 def main() -> None:
     app()

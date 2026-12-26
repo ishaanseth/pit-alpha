@@ -73,24 +73,13 @@ def test_phase3_cpp_artifacts_deferred() -> None:
         assert not path.exists(), f"Phase 3 artifact should not exist in Phase 2: {path}"
 
 
-def test_decision2_flash_38_and_dec_cutoffs_absent() -> None:
-    # Construct search tokens dynamically so this guardrail test stays self-clean.
-    forbidden = [
-        "gemini-3.8-" + "flash",
-        "gemini-3.6-" + "flash",
-        "gemini-3.7-" + "flash",
-        "2026-12-" + "29",
-        "2026-12-" + "31",
-    ]
-    targets = [
-        ROOT / "config" / "models.yaml",
-        ROOT / "config" / "pricing.yaml",
-        *sorted((ROOT / "tests" / "unit").glob("*.py")),
-    ]
-    hits: list[str] = []
-    for path in targets:
-        text = path.read_text(encoding="utf-8")
-        for token in forbidden:
-            if token in text:
-                hits.append(f"{path.relative_to(ROOT)}:{token}")
-    assert hits == [], f"Decision 2 cleanup failed; found removed model/cutoff refs: {hits}"
+def test_allowlisted_models_have_pricing_and_pinned_thinking() -> None:
+    from pit_alpha.config import load_models_config, load_pricing_config
+
+    models = load_models_config()
+    pricing = load_pricing_config()
+    for name, spec in models.allowlist.items():
+        assert name in pricing.models, f"Missing pricing entry for allowlisted model {name}"
+        assert spec.thinking_level in spec.allowed_thinking_levels
+        assert spec.extraction_max_output_tokens > 0
+        assert spec.reid_max_output_tokens > 0

@@ -1,5 +1,5 @@
 gemini:
-  total_cap_usd: 35.00
+  total_cap_usd: 40.00
   dev_live_cap_usd: 4.00
   pilot_output_safety_factor: 1.2
   max_batch_chunk_input_tokens: 1500000

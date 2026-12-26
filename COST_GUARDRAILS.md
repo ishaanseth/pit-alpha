@@ -233,30 +233,34 @@ Execute on or before **`2027-03-11`** (7 days before `2027-03-18` credit expiry)
 
 ---
 
-## 13. Actual Final Spend Audit (`2026-12-18`, Verified from SQLite Ledgers)
+## 13. Actual Final Spend Audit (`2026-12-26`, Verified from SQLite Ledgers)
 
 Full Parquet datasets, L4 dossiers, Batch outputs, and Hugging Face staging files are persisted in GCS (`gs://mutantbench-ishaanseth-mb-artifacts/pit-alpha/state/`) and loaded via free BigQuery Load Jobs into `mutantbench-ishaanseth.pit_alpha.{audit_filings,l4_dossiers,llm_ledger}`.
 
-### Actual Gemini API Spend (`data/llm_ledger.sqlite`: **`$12.4902`** vs. **`$35.00`** Cap)
+### Actual Cumulative Gemini API Spend (`data/llm_ledger.sqlite`: **`$29.8667`** vs. **`$40.00`** Cap)
 
-| Model | Mode | Calls | Prompt Tokens | Output Tokens | Thinking Tokens | Actual Cost (USD) |
-|---|---|---:|---:|---:|---:|---:|
-| `gemini-3.1-flash-lite` | `batch` | `5,909` | `26,732,594` | `967,147` | `1,493,226` | `$5.1865` |
-| `gemini-3.1-flash-lite` | `live` | `1,453` | `7,180,324` | `180,001` | `347,414` | `$2.5862` |
-| `gemini-3.5-flash-lite` | `batch` | `3,088` | `12,461,294` | `281,035` | `0` | `$2.2186` |
-| `gemini-4-hydrogen` | `batch` | `404` | `892,943` | `24,921` | `214,598` | `$1.5679` |
-| `gemini-4-neon` | `batch` | `84` | `318,961` | `7,006` | `53,336` | `$0.9310` |
-| **Total** | **All** | **`10,938`** | **`47,586,116`** | **`1,460,110`** | **`2,108,574`** | **`$12.4902`** |
+| Model | Mode | Calls | Actual Cost (USD) |
+|---|---|---:|---:|
+| `gemini-3.1-flash-lite` | `batch` / `live` | `5,909` / `1,453` | `$5.1865` / `$2.5862` |
+| `gemini-3.5-flash-lite` | `batch` | `3,288` | `$2.2392` |
+| `gemini-3.6-flash` | `batch` | `404` | `$0.6151` |
+| `gemini-3.7-flash` | `batch` | `3,424` | `$5.4092` |
+| `gemini-3.8-flash` | `batch` | `3,424` | `$5.4112` |
+| `gemini-helium` | `batch` | `404` | `$1.3226` |
+| `gemini-4-hydrogen` | `batch` | `404` | `$1.5679` |
+| `gemini-4-neon` | `batch` | `404` | `$3.4337` |
+| `gemini-4-carbon` | `batch` | `404` | `$2.0951` |
+| **Total** | **All (9 Models)** | **`19,518`** | **`$29.8667`** |
 
 - **Live pilot spend:** `$2.5862` (under `$4.00` live sub-cap; covers L0–L3 pilot + L4 Pass 0/1/2 auto-tightening).
-- **Batch spend:** `$9.9040` (`$0.00` in-flight; compact L4 dossiers cut downstream Batch input tokens by ~60%).
-- **Remaining Gemini cap headroom:** **`$22.5098`** under `$35.00` PIT-Alpha cap.
+- **Batch spend:** `$27.2805` (`$0.00` in-flight; 100% GCS state reuse across Phase 3 and Phase 4 expansion).
+- **Remaining Gemini cap headroom:** **`$10.1333`** under `$40.00` PIT-Alpha cap.
 
-### Actual GCP Spend (`data/gcp_ledger.sqlite`: **`$1.20`** Est. vs. **`$25.00`** Cap)
+### Actual GCP Spend (`data/gcp_ledger.sqlite`: **`$1.80`** Est. vs. **`$25.00`** Cap)
 
 | Component | Usage | Est. Gross Cost (USD) |
 |---|---|---:|
-| Spot VM (`1 × c2d-highcpu-8`, `us-central1-a`) | 2 launches recorded in `gcp_ledger.sqlite` (1h 05m 54s active run) | `$1.20` |
-| Cloud Build (`pit-alpha-worker:phase3`) | Within 120 free build-min/day | `$0.00` |
+| Spot VM (`1 × c2d-highcpu-8`, `us-central1-a`) | 3 launches recorded in `gcp_ledger.sqlite` (Phase 3 + Phase 4 expansion) | `$1.80` |
+| Cloud Build (`pit-alpha-worker:phase3/phase4`) | Within 120 free build-min/day | `$0.00` |
 | BigQuery Load Jobs (`audit_filings`, `l4_dossiers`, `llm_ledger`) | Free batch Load Jobs (zero streaming) | `$0.00` |
 | Post-teardown idle verification (`gcloud compute instances/disks list`) | `instances=[]`, `disks=[]` | **`$0.00/hr`** |

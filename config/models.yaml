@@ -1,4 +1,4 @@
-as_of: "2026-12-17"
+as_of: "2026-12-26"
 
 forbidden_parameters:
   - thinking_budget
@@ -37,7 +37,64 @@ allowlist:
     reid_max_output_tokens: 512
     did_eligible: true
     masking_gap_eligible: false
-    roles: ["audit_did", "gold", "fallback"]
+    roles: ["audit_did", "gold", "reid_batch", "fallback"]
+
+  gemini-3.6-flash:
+    family: "flash"
+    published_cutoff: "2026-03-31"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch", "audit_did"]
+
+  gemini-3.7-flash:
+    family: "flash"
+    published_cutoff: "2026-03-31"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch", "audit_did"]
+
+  gemini-3.8-flash:
+    family: "flash"
+    published_cutoff: "2026-03-31"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch", "audit_did"]
+
+  gemini-helium:
+    family: "gemini-4"
+    published_cutoff: "2026-03-31"
+    ga_date: "2026-12-17"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch", "audit_did"]
+
+  gemini-4-helium:
+    family: "gemini-4"
+    published_cutoff: "2026-03-31"
+    ga_date: "2026-12-17"
+    thinking_level: "low"
+    allowed_thinking_levels: ["low"]
+    extraction_max_output_tokens: 2048
+    reid_max_output_tokens: 768
+    did_eligible: true
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch", "audit_did"]
 
   gemini-4-hydrogen:
     family: "gemini-4"
@@ -62,7 +119,7 @@ allowlist:
     reid_max_output_tokens: 768
     did_eligible: false
     masking_gap_eligible: true
-    roles: ["gold_judge"]
+    roles: ["gold", "masking_gap", "reid_batch"]
 
   gemini-4-carbon:
     family: "gemini-4"
@@ -73,5 +130,5 @@ allowlist:
     extraction_max_output_tokens: 2048
     reid_max_output_tokens: 768
     did_eligible: false
-    masking_gap_eligible: false
-    roles: ["optional_spot_check"]
+    masking_gap_eligible: true
+    roles: ["gold", "masking_gap", "reid_batch"]

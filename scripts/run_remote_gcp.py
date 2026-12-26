@@ -14,7 +14,7 @@ from pit_alpha.infra.preflight import QuotaSnapshot, evaluate_preflight
 from pit_alpha.llm.client import resolve_gcloud_binary
 
 ZONES = ("us-central1-a", "us-central1-b", "us-central1-c", "us-central1-f")
-IMAGE_TAG = "phase3"
+IMAGE_TAG = "phase4"
 
 
 def _log(msg: str) -> None:
@@ -262,13 +262,17 @@ def main() -> int:
         f"machine={pf.machine_type}, killswitch={ks_state}"
     )
 
+    expand_mode = "--mode" in sys.argv and "expand" in sys.argv
+    worker_cmd = "worker-expand" if expand_mode else "worker-run"
+    done_marker = "DONE_EXPAND.json" if expand_mode else "DONE.json"
+
     # 2. Ensure least-privilege IAM on mb-generator SA & seed GCS state from local
     _ensure_generator_iam(gcloud_bin, project_id, bucket, sa_email)
     state_uri = f"gs://{bucket}/{prefix}/state"
     # Remove any stale terminal markers from earlier runs
     _gcloud(
         gcloud_bin,
-        ["storage", "rm", f"{state_uri}/DONE.json", f"{state_uri}/CIRCUIT_BREAKER.json"],
+        ["storage", "rm", f"{state_uri}/{done_marker}", f"{state_uri}/CIRCUIT_BREAKER.json"],
         check=False,
     )
 
@@ -327,7 +331,7 @@ echo "$TOKEN" | docker login -u oauth2accesstoken --password-stdin https://{regi
 docker pull {image_uri}
 docker run --rm --network=host \\
   -e SEC_USER_AGENT="Ishaan Seth ishaanseth2005@gmail.com" \\
-  {image_uri} worker-run || true
+  {image_uri} {worker_cmd} || true
 """
     startup_file = data_dir / "worker_startup.sh"
     startup_file.write_text(startup_script, encoding="utf-8", newline="\n")
@@ -384,7 +388,7 @@ docker run --rm --network=host \\
             # Poll GCS status & VM state until DONE, CIRCUIT_BREAKER, or preemption
             while True:
                 time.sleep(30)
-                done_obj = _read_gcs_json(gcloud_bin, f"{state_uri}/DONE.json")
+                done_obj = _read_gcs_json(gcloud_bin, f"{state_uri}/{done_marker}")
                 if done_obj is not None:
                     terminal_kind = "DONE"
                     terminal_payload = done_obj
@@ -417,7 +421,7 @@ docker run --rm --network=host \\
                         f"VM {vm_name} exited/preempted "
                         f"(status={desc.stdout.strip()!r}); checking terminal markers..."
                     )
-                    done_obj = _read_gcs_json(gcloud_bin, f"{state_uri}/DONE.json")
+                    done_obj = _read_gcs_json(gcloud_bin, f"{state_uri}/{done_marker}")
                     cb_obj = _read_gcs_json(gcloud_bin, f"{state_uri}/CIRCUIT_BREAKER.json")
                     if done_obj is not None:
                         terminal_kind, terminal_payload = "DONE", done_obj
@@ -433,12 +437,15 @@ docker run --rm --network=host \\
         _log(f"Post-teardown verify: instances={inst_after}, disks={disks_after}")
 
     # 5. Sync lightweight results & updated ledger back locally
-    for rel, dest in (
+    sync_pairs = [
         ("llm_ledger.sqlite", data_dir / "llm_ledger.sqlite"),
         ("pilot/l4_pilot_summary.json", data_dir / "pilot" / "l4_pilot_summary.json"),
         ("results/final_results.json", data_dir / "results" / "final_results.json"),
+        ("results/expanded_summary.json", data_dir / "results" / "expanded_summary.json"),
         ("results/site_summary.json", root / "site" / "data" / "summary.json"),
-    ):
+        (done_marker, data_dir / done_marker),
+    ]
+    for rel, dest in sync_pairs:
         dest.parent.mkdir(parents=True, exist_ok=True)
         _gcloud(gcloud_bin, ["storage", "cp", f"{state_uri}/{rel}", str(dest)], check=False)
 
